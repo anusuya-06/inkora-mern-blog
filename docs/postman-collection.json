@@ -1,0 +1,1522 @@
+{
+  "info": {
+    "_postman_id": "a7c1e4b2-9d3f-4e6a-8b5c-1f2d3e4a5b6c",
+    "name": "Inkora API — MERN Blog Platform",
+    "description": "Postman Collection v2.1 for the Inkora REST API (Thiranex Task 4).\n\nQuick start\n1. Start MongoDB and run `npm run seed` in the project (development database).\n2. Start the API: `npm run dev:backend` → http://127.0.0.1:5000.\n3. Import this collection; variables `baseUrl`, `demoEmail` and `demoPassword` have local defaults.\n4. Run the folders in order with the Collection Runner, or send requests individually.\n\nHow authentication works here\n- Login/register set an httpOnly `inkora_token` cookie in Postman's cookie jar. No bearer token is needed.\n- The collection-level pre-request script fetches `GET /api/auth/csrf` for every state-changing request (except login/register) and stores `csrfToken`. The collection-level header sends it as `X-CSRF-Token`, matching the `inkora_csrf` cookie.\n- Do not disable the cookie jar (Settings → General → Automatically follow redirects is irrelevant; cookies must be stored).\n\nThe default sequence uses the seeded author only to test Login → Refetch → Logout, then registers a fresh disposable reader (unique username/email generated on every run). That reader uploads images, creates/edits/deletes a story, comments, edits profile, changes password, and finally deletes the account — so the seeded demo data is left untouched.\n\nUpload requests use `docs/postman-sample-image.png` (a real 1×1 PNG) as the `image` form-data field. If Postman cannot resolve the relative path, select any JPEG/PNG/WebP file up to 5 MB in the request's Body tab before running. Running the full collection requires `npm run seed` because the demo login and the search/filter examples rely on seeded data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const method = pm.request.method.toUpperCase();",
+          "const path = pm.request.url.getPath();",
+          "const baseUrl = pm.collectionVariables.get('baseUrl');",
+          "",
+          "// Give every registration fresh credentials so the collection can be re-run safely.",
+          "if (method === 'POST' && /\\/api\\/auth\\/register\\/?$/.test(path)) {",
+          "  const stamp = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);",
+          "  pm.collectionVariables.set('registerUsername', 'reader_' + stamp);",
+          "  pm.collectionVariables.set('registerEmail', 'reader_' + stamp + '@example.com');",
+          "  pm.collectionVariables.set('registerPassword', 'ReaderDemo#2026');",
+          "}",
+          "",
+          "// Login and register are CSRF-exempt; every other POST/PUT/DELETE needs the double-submit token.",
+          "const safeMethod = ['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method);",
+          "const csrfExempt = /\\/api\\/auth\\/(login|register)\\/?$/.test(path);",
+          "if (!safeMethod && !csrfExempt) {",
+          "  pm.sendRequest({",
+          "    url: baseUrl + '/api/auth/csrf',",
+          "    method: 'GET',",
+          "    header: { Accept: 'application/json' }",
+          "  }, function (error, response) {",
+          "    if (error) {",
+          "      console.error('Could not fetch a CSRF token:', error);",
+          "      return;",
+          "    }",
+          "    try {",
+          "      const token = response.json().csrfToken;",
+          "      if (token) pm.collectionVariables.set('csrfToken', token);",
+          "    } catch (parseError) {",
+          "      console.error('Unexpected CSRF response:', response.text());",
+          "    }",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Platform",
+      "description": "Health check and CSRF bootstrap. No authentication required.",
+      "item": [
+        {
+          "name": "Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('database is connected', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.status).to.eql('ok');",
+                  "  pm.expect(json.database).to.eql('connected');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Returns 200 when the API is up and MongoDB is connected; 503 otherwise."
+          },
+          "response": []
+        },
+        {
+          "name": "Get CSRF token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('returns a 64-character hex token and stores it', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.csrfToken).to.match(/^[a-f0-9]{64}$/);",
+                  "  pm.collectionVariables.set('csrfToken', json.csrfToken);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/csrf",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "csrf"
+              ]
+            },
+            "description": "Returns the double-submit CSRF token and sets the readable inkora_csrf cookie when needed. The SPA keeps this token in memory; Postman stores it in the collection variable csrfToken."
+          },
+          "response": []
+        },
+        {
+          "name": "Unknown API route → JSON 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 with a JSON error body', () => {",
+                  "  pm.response.to.have.status(404);",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "  pm.expect(pm.response.json()).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/does-not-exist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "does-not-exist"
+              ]
+            },
+            "description": "Shows that unknown API routes return JSON rather than Express HTML."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1. Authentication",
+      "description": "Seeded demo login → refetch → logout, then register a unique disposable reader that the rest of the collection uses. Credentials for the new reader are generated by the collection pre-request script.",
+      "item": [
+        {
+          "name": "Login (seeded demo author)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK and session cookie set', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.user).to.have.property('_id');",
+                  "  pm.expect(json.user).to.not.have.property('password');",
+                  "  pm.expect(json.user).to.not.have.property('tokenVersion');",
+                  "  pm.collectionVariables.set('demoUserId', json.user._id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{demoEmail}}\",\n  \"password\": \"{{demoPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "CSRF-exempt, auth-rate-limited (10 requests / 15 min / IP). Sets the httpOnly inkora_token cookie. Requires the development seed (`npm run seed`)."
+          },
+          "response": []
+        },
+        {
+          "name": "Current user (demo session)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK with the authenticated demo user', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.user.email).to.eql(pm.collectionVariables.get('demoEmail'));",
+                  "  pm.collectionVariables.set('demoUserId', json.user._id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refetch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refetch"
+              ]
+            },
+            "description": "Returns the user identified by the httpOnly JWT cookie, verified against tokenVersion."
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK and cookie cleared', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json()).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Requires X-CSRF-Token (added automatically by the collection). Clears inkora_token."
+          },
+          "response": []
+        },
+        {
+          "name": "Current user after logout → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401 after logout', () => {",
+                  "  pm.response.to.have.status(401);",
+                  "  pm.expect(pm.response.json()).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refetch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refetch"
+              ]
+            },
+            "description": "Confirms the cleared cookie no longer authenticates."
+          },
+          "response": []
+        },
+        {
+          "name": "Register new reader (unique credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created and signed in', () => {",
+                  "  pm.response.to.have.status(201);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.user.username).to.eql(pm.collectionVariables.get('registerUsername'));",
+                  "  pm.expect(json.user.email).to.eql(pm.collectionVariables.get('registerEmail'));",
+                  "  pm.expect(json.user).to.not.have.property('password');",
+                  "  pm.expect(json.user).to.not.have.property('tokenVersion');",
+                  "  pm.collectionVariables.set('userId', json.user._id);",
+                  "  pm.collectionVariables.set('avatarUrl', '');",
+                  "  pm.collectionVariables.set('imageUrl', '');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{registerUsername}}\",\n  \"email\": \"{{registerEmail}}\",\n  \"password\": \"{{registerPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "The pre-request script generates a fresh username, email and password before this request runs, so repeated runs do not collide. Sets the auth cookie for the new account; all later requests in the collection act as this disposable reader."
+          },
+          "response": []
+        },
+        {
+          "name": "Current user (new reader)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK for the newly registered reader', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.user._id).to.eql(pm.collectionVariables.get('userId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refetch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refetch"
+              ]
+            },
+            "description": "Confirms the registration cookie authenticates immediately."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Profile & account settings",
+      "description": "Public vs owner profile, profile update, avatar upload, password change and session behaviour. The logged-in user is the disposable reader created in folder 1.",
+      "item": [
+        {
+          "name": "Get own profile (owner view)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK, owner sees email and isOwner=true', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const user = pm.response.json().user;",
+                  "  pm.expect(user.isOwner).to.eql(true);",
+                  "  pm.expect(user.email).to.eql(pm.collectionVariables.get('registerEmail'));",
+                  "  pm.expect(user.postCount).to.be.a('number');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "GET /api/users/:id uses optional authentication. Only the authenticated owner receives `email` and `isOwner: true`."
+          },
+          "response": []
+        },
+        {
+          "name": "Get public profile (seeded demo author)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK, public view hides email', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const user = pm.response.json().user;",
+                  "  pm.expect(user.isOwner).to.eql(false);",
+                  "  pm.expect(user).to.not.have.property('email');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{demoUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{demoUserId}}"
+              ]
+            },
+            "description": "Requests without the owner's cookie receive the public profile: no email address."
+          },
+          "response": []
+        },
+        {
+          "name": "Upload avatar image (Multer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created with a safe image URL', () => {",
+                  "  pm.response.to.have.status(201);",
+                  "  const image = pm.response.json().image;",
+                  "  pm.expect(image.url).to.match(/^\\/images\\/uploads\\/img-\\d+-[a-f0-9]{24}\\.(png|jpg|jpeg|webp)$/);",
+                  "  pm.expect(image.filename).to.eql(image.url.split('/').pop());",
+                  "  pm.collectionVariables.set('avatarUrl', image.url);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "docs/postman-sample-image.png",
+                  "description": "JPEG, PNG or WebP, up to 5 MB. Select any image if the relative sample path does not resolve in your Postman setup."
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/upload",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "upload"
+              ]
+            },
+            "description": "Uploads an image with field name `image`. Authentication runs before Multer, CSRF is enforced, content type + extension + magic bytes are validated and the server generates a random filename. Do not set Content-Type manually for multipart requests."
+          },
+          "response": []
+        },
+        {
+          "name": "Update own profile (bio + avatar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK with updated bio', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const user = pm.response.json().user;",
+                  "  pm.expect(user.bio).to.eql('Reader who is trying every endpoint in the Inkora Postman collection.');",
+                  "  pm.expect(user.bio.length).to.be.at.most(300);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Reader who is trying every endpoint in the Inkora Postman collection.\",\n  \"profilePicture\": \"{{avatarUrl}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Owner-only. Send only the fields you want to change. `profilePicture` must be an existing uploaded or seeded image path (the upload above saves `avatarUrl`). Run 'Upload avatar image' first."
+          },
+          "response": []
+        },
+        {
+          "name": "Change password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK, session kept with a fresh cookie', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().message).to.match(/password/i);",
+                  "  pm.collectionVariables.set('registerPassword', pm.collectionVariables.get('newRegisterPassword'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{registerPassword}}\",\n  \"newPassword\": \"{{newRegisterPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Both password fields are required together. Increments tokenVersion (older JWTs elsewhere now fail with 401) and re-issues a fresh cookie for this session. The test script updates `registerPassword` to the new value so the final account deletion succeeds."
+          },
+          "response": []
+        },
+        {
+          "name": "Current user after password change",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK: this session still works after the password change', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().user._id).to.eql(pm.collectionVariables.get('userId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refetch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refetch"
+              ]
+            },
+            "description": "The password-change response replaced the cookie, so the current browser stays logged in."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Uploads",
+      "description": "Multer image upload used for story covers. Auth + CSRF required; JPEG/PNG/WebP only, 5 MB max, real magic-byte check.",
+      "item": [
+        {
+          "name": "Upload cover image (Multer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created with a safe image URL', () => {",
+                  "  pm.response.to.have.status(201);",
+                  "  const image = pm.response.json().image;",
+                  "  pm.expect(image.url).to.match(/^\\/images\\/uploads\\/img-\\d+-[a-f0-9]{24}\\.(png|jpg|jpeg|webp)$/);",
+                  "  pm.expect(image.size).to.be.above(0);",
+                  "  pm.collectionVariables.set('imageUrl', image.url);",
+                  "  pm.collectionVariables.set('imageFilename', image.filename);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "docs/postman-sample-image.png",
+                  "description": "JPEG, PNG or WebP, up to 5 MB. Select any image if the relative sample path does not resolve."
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/upload",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "upload"
+              ]
+            },
+            "description": "Same endpoint as the avatar upload; the returned URL is saved as `imageUrl` and passed as `photo` when creating the story. Without an uploaded image the story falls back to the generated default cover."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Posts",
+      "description": "Browse/search seeded stories, then create, read, update and list the disposable reader's own story.",
+      "item": [
+        {
+          "name": "List posts — search 'calm'",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK with seeded search results and pagination', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.posts).to.be.an('array');",
+                  "  pm.expect(json.pagination.limit).to.eql(5);",
+                  "  pm.expect(json.posts.length).to.be.at.least(1);",
+                  "  pm.expect(json.posts[0]).to.have.property('commentCount');",
+                  "  pm.expect(json.posts[0].userId).to.have.property('username');",
+                  "  pm.collectionVariables.set('samplePostId', json.posts[0]._id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts?search=calm&sort=latest&page=1&limit=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "calm"
+                },
+                {
+                  "key": "sort",
+                  "value": "latest"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Public feed. `search` is case-insensitive and regex-escaped across title, desc and categories. With the seed data, `calm` returns 2 stories; `limit` defaults to 9 and is capped at 50."
+          },
+          "response": []
+        },
+        {
+          "name": "List posts — topic=Design, sort=oldest",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK and every post has the Design topic', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.posts.length).to.be.at.least(1);",
+                  "  json.posts.forEach((post) => pm.expect(post.categories).to.include('Design'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts?category=Design&sort=oldest&page=1&limit=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Design"
+                },
+                {
+                  "key": "sort",
+                  "value": "oldest"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Category must be one of the 8 supported topics: Technology, Artificial Intelligence, Web Development, Cybersecurity, IoT, Design, Science, Lifestyle."
+          },
+          "response": []
+        },
+        {
+          "name": "Get a seeded post by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK with author and comment count', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const post = pm.response.json().post;",
+                  "  pm.expect(post._id).to.eql(pm.collectionVariables.get('samplePostId'));",
+                  "  pm.expect(post.userId).to.have.property('username');",
+                  "  pm.expect(post).to.have.property('commentCount');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{samplePostId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{samplePostId}}"
+              ]
+            },
+            "description": "Public story detail. `userId` is populated with username and profilePicture; `commentCount` is computed by aggregation."
+          },
+          "response": []
+        },
+        {
+          "name": "Create post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created and owned by the authenticated reader', () => {",
+                  "  pm.response.to.have.status(201);",
+                  "  const post = pm.response.json().post;",
+                  "  pm.expect(post).to.have.property('_id');",
+                  "  pm.expect(post.userId._id).to.eql(pm.collectionVariables.get('userId'));",
+                  "  pm.expect(post.commentCount).to.eql(0);",
+                  "  pm.expect(post.categories).to.eql(['Technology', 'Design']);",
+                  "  pm.collectionVariables.set('postId', post._id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Notes from the Postman Collection\",\n  \"desc\": \"This story was published by the Inkora Postman collection to verify that authenticated writers can create, edit and delete their own work.\\n\\n## What this checks\\n\\n- CSRF header and auth cookie\\n- Multer cover reference\\n- Cleanup after deletion\",\n  \"categories\": [\"Technology\", \"Design\"],\n  \"photo\": \"{{imageUrl}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "create"
+              ]
+            },
+            "description": "Authenticated + CSRF. The server ignores any client-supplied `userId` and assigns the post to the cookie owner. `title` 3–120 chars, `desc` 20–50,000 chars, 1–5 valid unique categories. `photo` is the uploaded image URL from folder 3, or falls back to the default cover when empty."
+          },
+          "response": []
+        },
+        {
+          "name": "List posts by the reader",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK and contains the new story', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.posts.some((post) => post._id === pm.collectionVariables.get('postId'))).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/user/{{userId}}?limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "user",
+                "{{userId}}"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Same filters and pagination as GET /api/posts, restricted to one author."
+          },
+          "response": []
+        },
+        {
+          "name": "Update post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK with the edited title', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const post = pm.response.json().post;",
+                  "  pm.expect(post._id).to.eql(pm.collectionVariables.get('postId'));",
+                  "  pm.expect(post.title).to.eql('Notes from the Postman Collection (Edited)');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Notes from the Postman Collection (Edited)\",\n  \"desc\": \"This story was published by the Inkora Postman collection to verify that authenticated writers can create, edit and delete their own work.\\n\\n## What this checks\\n\\n- CSRF header and auth cookie\\n- Multer cover reference\\n- Cleanup after deletion\",\n  \"categories\": [\"Technology\", \"Design\"],\n  \"photo\": \"{{imageUrl}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Owner-only (403 for anyone else). Sending `photo: \"\"` resets the cover to the default; replacing an uploaded cover deletes the old uploaded file after a successful save."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Comments",
+      "description": "Create, read, edit and delete a comment on the disposable reader's story. Comment authors may edit their own words; the story author (same user here) can delete comments on their story.",
+      "item": [
+        {
+          "name": "Create comment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created with populated author', () => {",
+                  "  pm.response.to.have.status(201);",
+                  "  const comment = pm.response.json().comment;",
+                  "  pm.expect(comment.postId).to.eql(pm.collectionVariables.get('postId'));",
+                  "  pm.expect(comment.userId._id).to.eql(pm.collectionVariables.get('userId'));",
+                  "  pm.collectionVariables.set('commentId', comment._id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postId\": \"{{postId}}\",\n  \"comment\": \"A thoughtful comment posted from the Inkora Postman collection.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/comments/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "create"
+              ]
+            },
+            "description": "Authenticated + CSRF. `comment` is trimmed and must be 1–1000 chars; the post must exist."
+          },
+          "response": []
+        },
+        {
+          "name": "List comments for the post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK, newest first with total', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.comments).to.be.an('array');",
+                  "  pm.expect(json.total).to.eql(json.comments.length);",
+                  "  pm.expect(json.comments[0]._id).to.eql(pm.collectionVariables.get('commentId'));",
+                  "  pm.expect(json.comments[0].userId).to.have.property('username');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/comments/post/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "post",
+                "{{postId}}"
+              ]
+            },
+            "description": "Public. Comments are sorted newest first (createdAt descending, then _id descending) and authors are populated."
+          },
+          "response": []
+        },
+        {
+          "name": "Update comment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK with the edited text', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const comment = pm.response.json().comment;",
+                  "  pm.expect(comment._id).to.eql(pm.collectionVariables.get('commentId'));",
+                  "  pm.expect(comment.comment).to.eql('An edited comment from the Inkora Postman collection.');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"An edited comment from the Inkora Postman collection.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/comments/{{commentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "{{commentId}}"
+              ]
+            },
+            "description": "Only the comment author may edit a comment (403 otherwise, even for the story author)."
+          },
+          "response": []
+        },
+        {
+          "name": "Post shows commentCount = 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('commentCount is computed as 1', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().post.commentCount).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "commentCount is not stored on the post document; it is computed with a MongoDB aggregation each time."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete comment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK and returns the deleted id', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('commentId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comments/{{commentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comments",
+                "{{commentId}}"
+              ]
+            },
+            "description": "Allowed for the comment author or the author of the post the comment belongs to. CSRF required."
+          },
+          "response": []
+        },
+        {
+          "name": "Post shows commentCount = 0 after delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('commentCount is computed as 0', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().post.commentCount).to.eql(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Confirms the comment count updates without any stored counter."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Cleanup — delete post and account",
+      "description": "Deletes the disposable story (and its uploaded cover) and then the disposable reader account. The seeded demo data is never deleted.",
+      "item": [
+        {
+          "name": "Delete post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK and returns the deleted id', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('postId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Owner-only. Removes the post's comments, the post and its uploaded cover file (seeded artwork is never deleted)."
+          },
+          "response": []
+        },
+        {
+          "name": "Deleted post → 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 after deletion', () => {",
+                  "  pm.response.to.have.status(404);",
+                  "  pm.expect(pm.response.json()).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Confirms the story no longer exists."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete account (password confirmation)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK, disposable account removed', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.deletedPosts).to.eql(0);",
+                  "  pm.expect(json.message).to.match(/permanently deleted/i);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{registerPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Owner-only; requires the current password in the JSON body. Removes the user's posts, comments and uploaded images, then clears the auth cookie. The story was already deleted in this folder, so `deletedPosts` is 0."
+          },
+          "response": []
+        },
+        {
+          "name": "Deleted account → 401 on refetch",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401 after account deletion', () => {",
+                  "  pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refetch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refetch"
+              ]
+            },
+            "description": "Confirms the deleted account's cookie no longer works."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000",
+      "type": "string"
+    },
+    {
+      "key": "csrfToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "demoEmail",
+      "value": "maya@inkora.demo",
+      "type": "string"
+    },
+    {
+      "key": "demoPassword",
+      "value": "InkoraDemo#2026",
+      "type": "string"
+    },
+    {
+      "key": "registerUsername",
+      "value": "inkora_reader",
+      "type": "string"
+    },
+    {
+      "key": "registerEmail",
+      "value": "inkora_reader@example.com",
+      "type": "string"
+    },
+    {
+      "key": "registerPassword",
+      "value": "ReaderDemo#2026",
+      "type": "string"
+    },
+    {
+      "key": "newRegisterPassword",
+      "value": "ReaderDemo#2027",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "demoUserId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "samplePostId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "postId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "commentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "imageUrl",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "imageFilename",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "avatarUrl",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
