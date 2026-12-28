@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment files (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+frontend/dist/
+
+# Runtime uploads (seed images are tracked; user uploads are not)
+backend/images/uploads/*
+!backend/images/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test output / artifacts
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.zip
+
+# Local MongoDB data
+.mongodb/
+data/db/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
