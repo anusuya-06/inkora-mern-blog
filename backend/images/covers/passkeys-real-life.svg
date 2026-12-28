@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Editorial illustration for Cybersecurity">
+  <rect width="1200" height="675" fill="#1B2433"/>
+  <circle cx="80" cy="620" r="150" fill="#2E3B52" opacity="0.35"/>
+  <rect x="36" y="36" width="1128" height="603" rx="6" fill="none" stroke="#F0F2F6" stroke-width="1.5" opacity="0.28"/>
+  <circle cx="860" cy="340" r="236" fill="#222E40" opacity="0.5"/><path d="M860 140 L1046 206 V352 C1046 480 960 562 860 596 C760 562 674 480 674 352 V206 Z" fill="#E0A45E" opacity="0.92"/><path d="M860 182 L1004 232 V350 C1004 452 936 518 860 548 C784 518 716 452 716 350 V232 Z" fill="none" stroke="#F0F2F6" stroke-width="3"/><circle cx="860" cy="338" r="46" fill="#1B2433"/><rect x="844" y="348" width="32" height="74" rx="12" fill="#1B2433"/><circle cx="860" cy="338" r="17" fill="#F0F2F6"/><circle cx="652" cy="160" r="10" fill="#2E3B52"/><circle cx="1092" cy="500" r="16" fill="none" stroke="#2E3B52" stroke-width="3"/>
+  <g font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#F0F2F6">
+    <rect x="72" y="76" width="16" height="16" fill="#E0A45E"/>
+    <text x="102" y="90" font-size="19" font-weight="700" letter-spacing="5">INKORA</text>
+    <text x="72" y="130" font-size="13" font-weight="600" letter-spacing="2.4" opacity="0.78">CYBERSECURITY</text>
+    <text x="72" y="596" font-size="15" font-weight="600" letter-spacing="2" opacity="0.72">ESSAY No. 06</text>
+  </g>
+  <line x1="72" y1="566" x2="176" y2="566" stroke="#E0A45E" stroke-width="3"/>
+</svg>

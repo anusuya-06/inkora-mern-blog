@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Editorial illustration for Science">
+  <rect width="1200" height="675" fill="#F4EBDC"/>
+  <circle cx="80" cy="620" r="150" fill="#E3CCAA" opacity="0.35"/>
+  <rect x="36" y="36" width="1128" height="603" rx="6" fill="none" stroke="#3B2D1D" stroke-width="1.5" opacity="0.28"/>
+  <rect x="610" y="200" width="92" height="360" rx="16" fill="#FBF6EC" stroke="#3B2D1D" stroke-width="3"/><rect x="638" y="182" width="36" height="20" rx="6" fill="#3B2D1D"/><rect x="622" y="282.32" width="68" height="265.68" rx="8" fill="#B4692B"/><rect x="738" y="226" width="92" height="334" rx="16" fill="#FBF6EC" stroke="#3B2D1D" stroke-width="3"/><rect x="766" y="208" width="36" height="20" rx="6" fill="#3B2D1D"/><rect x="750" y="345.36" width="68" height="202.64" rx="8" fill="#B4692B"/><rect x="866" y="252" width="92" height="308" rx="16" fill="#FBF6EC" stroke="#3B2D1D" stroke-width="3"/><rect x="894" y="234" width="36" height="20" rx="6" fill="#3B2D1D"/><rect x="878" y="401.12" width="68" height="146.87999999999997" rx="8" fill="#B4692B"/><rect x="994" y="278" width="92" height="282" rx="16" fill="#FBF6EC" stroke="#3B2D1D" stroke-width="3"/><rect x="1022" y="260" width="36" height="20" rx="6" fill="#3B2D1D"/><rect x="1006" y="449.6" width="68" height="98.39999999999998" rx="8" fill="#E3CCAA"/><path d="M560 600 H1110" stroke="#3B2D1D" stroke-width="3" stroke-linecap="round"/><circle cx="1010" cy="190" r="58" fill="#B4692B" opacity="0.22"/><path d="M984 190 h52 M1010 164 v52" stroke="#B4692B" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#3B2D1D">
+    <rect x="72" y="76" width="16" height="16" fill="#B4692B"/>
+    <text x="102" y="90" font-size="19" font-weight="700" letter-spacing="5">INKORA</text>
+    <text x="72" y="130" font-size="13" font-weight="600" letter-spacing="2.4" opacity="0.78">SCIENCE</text>
+    <text x="72" y="596" font-size="15" font-weight="600" letter-spacing="2" opacity="0.72">ESSAY No. 04</text>
+  </g>
+  <line x1="72" y1="566" x2="176" y2="566" stroke="#B4692B" stroke-width="3"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Editorial illustration for Design">
+  <rect width="1200" height="675" fill="#F5E6E2"/>
+  <circle cx="80" cy="620" r="150" fill="#E7C7C2" opacity="0.35"/>
+  <rect x="36" y="36" width="1128" height="603" rx="6" fill="none" stroke="#401F24" stroke-width="1.5" opacity="0.28"/>
+  <rect x="600" y="140" width="500" height="420" rx="20" fill="#FCF5F3" stroke="#401F24" stroke-width="2.5"/><line x1="640" y1="250" x2="1060" y2="250" stroke="#E7C7C2" stroke-width="1.5"/><line x1="640" y1="225" x2="1060" y2="225" stroke="#E7C7C2" stroke-width="1.5" opacity="0.6"/><line x1="640" y1="330" x2="1060" y2="330" stroke="#E7C7C2" stroke-width="1.5"/><line x1="640" y1="305" x2="1060" y2="305" stroke="#E7C7C2" stroke-width="1.5" opacity="0.6"/><line x1="640" y1="410" x2="1060" y2="410" stroke="#E7C7C2" stroke-width="1.5"/><line x1="640" y1="385" x2="1060" y2="385" stroke="#E7C7C2" stroke-width="1.5" opacity="0.6"/><line x1="640" y1="490" x2="1060" y2="490" stroke="#E7C7C2" stroke-width="1.5"/><line x1="640" y1="465" x2="1060" y2="465" stroke="#E7C7C2" stroke-width="1.5" opacity="0.6"/><text x="646" y="480" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="250" font-weight="700" fill="#401F24">A</text><text x="838" y="480" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="250" font-style="italic" font-weight="500" fill="#A64854">a</text><line x1="626" y1="492" x2="1076" y2="492" stroke="#A64854" stroke-width="3"/><circle cx="640" cy="180" r="8" fill="#401F24"/><rect x="660" y="171" width="120" height="18" rx="9" fill="#401F24" opacity="0.85"/>
+  <g font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#401F24">
+    <rect x="72" y="76" width="16" height="16" fill="#A64854"/>
+    <text x="102" y="90" font-size="19" font-weight="700" letter-spacing="5">INKORA</text>
+    <text x="72" y="130" font-size="13" font-weight="600" letter-spacing="2.4" opacity="0.78">DESIGN</text>
+    <text x="72" y="596" font-size="15" font-weight="600" letter-spacing="2" opacity="0.72">ESSAY No. 11</text>
+  </g>
+  <line x1="72" y1="566" x2="176" y2="566" stroke="#A64854" stroke-width="3"/>
+</svg>

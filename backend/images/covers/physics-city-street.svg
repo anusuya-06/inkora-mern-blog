@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Editorial illustration for Science">
+  <rect width="1200" height="675" fill="#EEF0E0"/>
+  <circle cx="80" cy="620" r="150" fill="#D0D7B1" opacity="0.35"/>
+  <rect x="36" y="36" width="1128" height="603" rx="6" fill="none" stroke="#31381E" stroke-width="1.5" opacity="0.28"/>
+  <circle cx="860" cy="350" r="236" fill="#F8F9F1" opacity="0.6"/><circle cx="860" cy="350" r="52" fill="#5E6F2A"/><ellipse cx="860" cy="350" rx="230" ry="96" fill="none" stroke="#31381E" stroke-width="2.5" opacity="0.75" transform="rotate(-24 860 350)"/><ellipse cx="860" cy="350" rx="196" ry="82" fill="none" stroke="#31381E" stroke-width="2.5" opacity="0.63" transform="rotate(34 860 350)"/><ellipse cx="860" cy="350" rx="160" ry="150" fill="none" stroke="#31381E" stroke-width="2.5" opacity="0.51" transform="rotate(70 860 350)"/><circle cx="618" cy="268" r="16" fill="#31381E"/><circle cx="622" cy="264" r="5.76" fill="#EEF0E0"/><circle cx="1062" cy="250" r="12" fill="#31381E"/><circle cx="1066" cy="246" r="4.32" fill="#EEF0E0"/><circle cx="1010" cy="470" r="18" fill="#31381E"/><circle cx="1014" cy="466" r="6.4799999999999995" fill="#EEF0E0"/><circle cx="760" cy="206" r="9" fill="#31381E"/><circle cx="764" cy="202" r="3.2399999999999998" fill="#EEF0E0"/><path d="M660 520 C720 560 800 570 860 572" fill="none" stroke="#5E6F2A" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="660" cy="180" r="5" fill="#31381E"/><circle cx="1090" cy="170" r="4" fill="#5E6F2A"/><circle cx="1110" cy="540" r="6" fill="#31381E"/>
+  <g font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#31381E">
+    <rect x="72" y="76" width="16" height="16" fill="#5E6F2A"/>
+    <text x="102" y="90" font-size="19" font-weight="700" letter-spacing="5">INKORA</text>
+    <text x="72" y="130" font-size="13" font-weight="600" letter-spacing="2.4" opacity="0.78">SCIENCE</text>
+    <text x="72" y="596" font-size="15" font-weight="600" letter-spacing="2" opacity="0.72">ESSAY No. 16</text>
+  </g>
+  <line x1="72" y1="566" x2="176" y2="566" stroke="#5E6F2A" stroke-width="3"/>
+</svg>

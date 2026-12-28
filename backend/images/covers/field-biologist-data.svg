@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Editorial illustration for Science">
+  <rect width="1200" height="675" fill="#EEF0E0"/>
+  <circle cx="80" cy="620" r="150" fill="#D0D7B1" opacity="0.35"/>
+  <rect x="36" y="36" width="1128" height="603" rx="6" fill="none" stroke="#31381E" stroke-width="1.5" opacity="0.28"/>
+  <rect x="600" y="140" width="470" height="470" rx="14" fill="#F8F9F1" stroke="#31381E" stroke-width="2.5" transform="rotate(-3 835 375)"/><rect x="640" y="108" width="470" height="470" rx="14" fill="#EEF0E0" stroke="#31381E" stroke-width="2.5" transform="rotate(2 875 343)"/><line x1="690" y1="190" x2="1010" y2="186" stroke="#31381E" stroke-width="2.5" opacity="0.65" transform="rotate(2 875 343)"/><line x1="690" y1="236" x2="950" y2="232" stroke="#31381E" stroke-width="2.5" opacity="0.65" transform="rotate(2 875 343)"/><line x1="690" y1="282" x2="1010" y2="278" stroke="#31381E" stroke-width="2.5" opacity="0.65" transform="rotate(2 875 343)"/><line x1="690" y1="328" x2="950" y2="324" stroke="#31381E" stroke-width="2.5" opacity="0.65" transform="rotate(2 875 343)"/><line x1="690" y1="374" x2="1010" y2="370" stroke="#31381E" stroke-width="2.5" opacity="0.65" transform="rotate(2 875 343)"/><line x1="690" y1="420" x2="950" y2="416" stroke="#31381E" stroke-width="2.5" opacity="0.65" transform="rotate(2 875 343)"/><path d="M700 470 C760 390 830 510 900 420 C950 360 1010 400 1050 340" fill="none" stroke="#5E6F2A" stroke-width="5" stroke-linecap="round" transform="rotate(2 875 343)"/><circle cx="760" cy="430" r="8" fill="#5E6F2A" stroke="#EEF0E0" stroke-width="3" transform="rotate(2 875 343)"/><circle cx="858" cy="448" r="8" fill="#5E6F2A" stroke="#EEF0E0" stroke-width="3" transform="rotate(2 875 343)"/><circle cx="990" cy="376" r="8" fill="#5E6F2A" stroke="#EEF0E0" stroke-width="3" transform="rotate(2 875 343)"/><circle cx="1042" cy="160" r="46" fill="#5E6F2A" opacity="0.9"/><path d="M1000 560 C1040 520 1110 520 1140 556" fill="none" stroke="#31381E" stroke-width="2.5"/>
+  <g font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#31381E">
+    <rect x="72" y="76" width="16" height="16" fill="#5E6F2A"/>
+    <text x="102" y="90" font-size="19" font-weight="700" letter-spacing="5">INKORA</text>
+    <text x="72" y="130" font-size="13" font-weight="600" letter-spacing="2.4" opacity="0.78">SCIENCE</text>
+    <text x="72" y="596" font-size="15" font-weight="600" letter-spacing="2" opacity="0.72">ESSAY No. 02</text>
+  </g>
+  <line x1="72" y1="566" x2="176" y2="566" stroke="#5E6F2A" stroke-width="3"/>
+</svg>

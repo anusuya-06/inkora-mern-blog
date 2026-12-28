@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Portrait placeholder for LF">
+  <rect width="200" height="200" rx="100" fill="#F5E5DC"/>
+  <circle cx="100" cy="100" r="88" fill="#EBC5B4" opacity="0.55"/>
+  <circle cx="152" cy="54" r="24" fill="#B24A2E" opacity="0.9"/>
+  <text x="100" y="122" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" fill="#47241A">LF</text>
+  <path d="M44 160 C70 142 130 142 156 160" fill="none" stroke="#B24A2E" stroke-width="4" stroke-linecap="round"/>
+</svg>

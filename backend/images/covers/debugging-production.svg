@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Editorial illustration for Web Development">
+  <rect width="1200" height="675" fill="#F5E5DC"/>
+  <circle cx="80" cy="620" r="150" fill="#EBC5B4" opacity="0.35"/>
+  <rect x="36" y="36" width="1128" height="603" rx="6" fill="none" stroke="#47241A" stroke-width="1.5" opacity="0.28"/>
+  <rect x="600" y="150" width="500" height="420" rx="18" fill="#FCF4EF" stroke="#47241A" stroke-width="2.5"/><line x1="600" y1="204" x2="1100" y2="204" stroke="#47241A" stroke-width="2.5"/><circle cx="632" cy="177" r="7" fill="#B24A2E"/><circle cx="658" cy="177" r="7" fill="#EBC5B4"/><circle cx="684" cy="177" r="7" fill="#EBC5B4"/><circle cx="650" cy="264" r="7" fill="#47241A" opacity="0.55"/><rect x="682" y="259" width="320" height="10" rx="5" fill="#47241A" opacity="0.22"/><circle cx="650" cy="326" r="7" fill="#47241A" opacity="0.55"/><rect x="682" y="321" width="284" height="10" rx="5" fill="#47241A" opacity="0.22"/><circle cx="650" cy="388" r="7" fill="#B24A2E" opacity="1"/><rect x="682" y="383" width="240" height="10" rx="5" fill="#B24A2E" opacity="0.9"/><circle cx="650" cy="450" r="7" fill="#47241A" opacity="0.55"/><rect x="682" y="445" width="212" height="10" rx="5" fill="#47241A" opacity="0.22"/><circle cx="650" cy="512" r="7" fill="#47241A" opacity="0.55"/><rect x="682" y="507" width="176" height="10" rx="5" fill="#47241A" opacity="0.22"/><path d="M650 264 C740 264 760 326 900 326 C980 326 1010 388 1010 512" fill="none" stroke="#B24A2E" stroke-width="3.5" stroke-dasharray="3 10" stroke-linecap="round"/><circle cx="1010" cy="512" r="11" fill="#B24A2E"/>
+  <g font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#47241A">
+    <rect x="72" y="76" width="16" height="16" fill="#B24A2E"/>
+    <text x="102" y="90" font-size="19" font-weight="700" letter-spacing="5">INKORA</text>
+    <text x="72" y="130" font-size="13" font-weight="600" letter-spacing="2.4" opacity="0.78">WEB DEVELOPMENT</text>
+    <text x="72" y="596" font-size="15" font-weight="600" letter-spacing="2" opacity="0.72">ESSAY No. 07</text>
+  </g>
+  <line x1="72" y1="566" x2="176" y2="566" stroke="#B24A2E" stroke-width="3"/>
+</svg>

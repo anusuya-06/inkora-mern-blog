@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Portrait placeholder for AM">
+  <rect width="200" height="200" rx="100" fill="#E6EDF2"/>
+  <circle cx="100" cy="100" r="88" fill="#BCD1DF" opacity="0.55"/>
+  <circle cx="152" cy="54" r="24" fill="#2E6083" opacity="0.9"/>
+  <text x="100" y="122" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" fill="#1C2C3B">AM</text>
+  <path d="M44 160 C70 142 130 142 156 160" fill="none" stroke="#2E6083" stroke-width="4" stroke-linecap="round"/>
+</svg>

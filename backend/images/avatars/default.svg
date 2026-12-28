@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Default Inkora avatar">
+  <rect width="200" height="200" rx="100" fill="#B9D3C6"/>
+  <circle cx="100" cy="80" r="34" fill="#153C30"/>
+  <path d="M42 176 C46 128 74 112 100 112 C126 112 154 128 158 176 Z" fill="#153C30"/>
+  <path d="M100 112 L112 138 L100 164 L88 138 Z" fill="#176B52"/>
+</svg>

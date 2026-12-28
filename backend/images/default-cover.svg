@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Inkora default cover">
+  <rect width="1200" height="675" fill="#E7EFEA"/>
+  <circle cx="860" cy="340" r="236" fill="#F7FAF8" opacity="0.7"/>
+  <circle cx="860" cy="340" r="236" fill="none" stroke="#B9D3C6" stroke-width="2"/>
+  <path d="M760 470 C760 360 820 280 930 240 C930 360 880 440 760 470 Z" fill="#176B52"/>
+  <path d="M760 470 C820 420 870 360 930 240" fill="none" stroke="#F7FAF8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M760 470 L700 540" stroke="#153C30" stroke-width="6" stroke-linecap="round"/>
+  <g font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#153C30">
+    <rect x="72" y="76" width="16" height="16" fill="#176B52"/>
+    <text x="102" y="90" font-size="19" font-weight="700" letter-spacing="5">INKORA</text>
+    <text x="72" y="130" font-size="13" font-weight="600" letter-spacing="2.4" opacity="0.78">IDEAS WORTH SHARING</text>
+  </g>
+  <text x="72" y="560" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#153C30">A story is taking shape.</text>
+  <line x1="72" y1="592" x2="176" y2="592" stroke="#176B52" stroke-width="3"/>
+</svg>
