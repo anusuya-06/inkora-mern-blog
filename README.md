@@ -2,7 +2,7 @@
 
 ### Ideas worth sharing.
 
-**Inkora** is a complete editorial blog platform with comments, built on the strict **MERN**
+**Inkora** is a complete blog platform with comments, built on the strict **MERN**
 stack — **MongoDB, Express, React and Node.js** — for **Thiranex Full Stack Development
 Internship, Task 4**.
 
@@ -12,9 +12,10 @@ the conversation through comments. Story authors can also moderate comments on t
 stories.
 
 **Repository:** <https://github.com/anusuya-06/inkora-mern-blog>  
-**Status (28 December 2026):** Complete and verified locally — backend, frontend, tests,
-screenshots and documentation. **Live URL: not deployed yet** (requires the owner's MongoDB
-Atlas and Render accounts). Exact steps are in [`docs/deployment-guide.md`](docs/deployment-guide.md);
+**Status (29 December 2026):** Complete and verified locally — backend, frontend, tests,
+screenshots and documentation. The interface was deliberately simplified to a plain,
+beginner-friendly style on 29 December 2026. **Live URL: not deployed yet** (requires the owner's
+MongoDB Atlas and Render accounts). Exact steps are in [`docs/deployment-guide.md`](docs/deployment-guide.md);
 no live link is claimed until it is deployed and verified.
 
 ---
@@ -52,7 +53,7 @@ All images below are real Playwright captures of the production build, stored in
 
 | Home (1440×900) | Story & comments (1440×900) |
 |---|---|
-| ![Inkora home page with featured story and latest grid](screenshots/desktop/1440x900-home.png) | ![Inkora story page with editorial typography and comments](screenshots/desktop/1440x900-article.png) |
+| ![Inkora home page with the latest stories grid](screenshots/desktop/1440x900-home.png) | ![Inkora story page with readable typography and comments](screenshots/desktop/1440x900-article.png) |
 
 | Write a story (1440×900) | My Blogs (1440×900) |
 |---|---|
@@ -72,7 +73,7 @@ All images below are real Playwright captures of the production build, stored in
 
 ### Reading
 
-- Editorial home page with hero, topic chips, featured latest story, story grid and numbered
+- Plain home page with a simple heading, topic chips, a latest-stories grid and numbered
   pagination — everything loaded from the API (no hardcoded posts).
 - Search by title, description or topic with escaped, case-insensitive matching; search,
   category and page live in the URL so results are shareable and browser Back works.
@@ -80,7 +81,7 @@ All images below are real Playwright captures of the production build, stored in
   Cybersecurity, IoT, Design, Science, Lifestyle).
 - Story page with cover, author, date, topics, computed reading time, safe formatted body,
   author card, related stories and a full comment section.
-- Thoughtful loading skeletons, empty states, error states with retry, and an editorial 404 page.
+- Thoughtful loading skeletons, empty states, error states with retry, and a clear 404 page.
 
 ### Writing
 
@@ -118,10 +119,12 @@ All images below are real Playwright captures of the production build, stored in
 
 ### Design & accessibility
 
-- Calm editorial system: `#FAF9F6` paper, `#FFFFFF` surface, `#191919` ink, `#626262` muted,
-  `#176B52` accent (`#10513E` hover), `#E5E5E0` borders.
-- Playfair Display for headlines, Inter for interface text, Source Serif 4 for story bodies —
-  bundled via Fontsource (no external font requests).
+- Deliberately simple, beginner-friendly layout: one-column home grid (no featured spread or
+  hero banner), plain centered auth card, no decorative circles or drop caps, no uppercase
+  micro-labels — with the original palette: `#FAF9F6` paper, `#FFFFFF` surface, `#191919` ink,
+  `#626262` muted, `#176B52` accent (`#10513E` hover), `#E5E5E0` borders.
+- Inter for headings and interface text, Source Serif 4 for story bodies, Playfair Display for
+  the Inkora wordmark — bundled via Fontsource (no external font requests).
 - **React Icons** only. No purple gradients, glassmorphism, emoji, fake metrics, lorem ipsum,
   broken images or horizontal scroll.
 - Skip link, semantic landmarks, labelled fields with `aria-invalid`/`aria-describedby`, visible
@@ -414,8 +417,8 @@ science and modern life. It is intended for **local development and demos only**
 **Demo password (development only):** `InkoraDemo#2026` (unless `SEED_PASSWORD` was set when
 seeding). All four accounts have 4 stories each; each story has 3 comments written by the other
 authors. No account comments on its own story. Seeded stories are staggered between 7 November
-and 26 December 2026 so "latest" sorting is meaningful; the featured story is *"The Quiet
-Revolution Inside Small Language Models"* by Maya Iyer.
+and 26 December 2026 so "latest" sorting is meaningful; the newest story in the feed is *"The
+Quiet Revolution Inside Small Language Models"* by Maya Iyer.
 
 **What the seed guarantees**
 
@@ -581,7 +584,8 @@ query rules, examples and status codes are in
 ## Testing
 
 All results below are real commands run on **28 December 2026** on Windows 11 with Node
-`25.8.1` and MongoDB Community Server `8.2.12`. See
+`25.8.1` and MongoDB Community Server `8.2.12`; the frontend lint, unit tests, production build,
+Playwright suite and screenshots were re-run after the 29 December 2026 restyle. See
 [`docs/testing-report.md`](docs/testing-report.md) for per-test details and defects found/fixed.
 
 | Check | Command | Result |
@@ -591,10 +595,10 @@ All results below are real commands run on **28 December 2026** on Windows 11 wi
 | Backend ESLint | `cd backend && npm run lint` | Exit 0 |
 | Frontend unit tests (Vitest) | `cd frontend && npm run test:unit` | **49 passed, 0 failed** (4 files) |
 | Frontend ESLint | `cd frontend && npm run lint` | Exit 0 |
-| Production build | `cd frontend && npm run build` | Success (~1.43 s); JS 474.67 kB (gzip 139.13 kB), CSS 59.92 kB (gzip 11.33 kB) |
+| Production build | `cd frontend && npm run build` | Success (~1.8 s); JS 458.52 kB (gzip 135.98 kB), CSS 52.15 kB (gzip 10.05 kB) |
 | Playwright functional e2e (`01`–`07`) | `cd frontend && npx playwright test e2e/0*.spec.js` | **34 passed** |
 | Playwright screenshots | `cd frontend && npm run screenshots` | **8 passed** (7 viewports + matrix check) → 73 PNGs |
-| Full combined Playwright run | `cd frontend && npx playwright test --reporter=line` | **42 passed, 0 failed** (3.0 min) |
+| Full combined Playwright run | `cd frontend && npx playwright test --reporter=line` | **42 passed, 0 failed** (2.5 min) |
 | Postman collection via Newman 6.2.3 | `newman run docs/postman-collection.json` | **32 requests, 32 test scripts, 34 assertions — 0 failures** (4 s) |
 | API health / dev servers | Express `:5000`, Vite `:5173` | `200 OK`, database connected |
 
@@ -722,8 +726,8 @@ Inkora is an independent implementation written for the Thiranex Task 4 brief. I
 does **not** copy insecure tutorial patterns: tokens are stored in httpOnly cookies with CSRF
 protection instead of `localStorage`; passwords are hashed with bcrypt; ownership comes only
 from the verified token; uploads are validated by magic bytes; user text is never injected as
-HTML; categories are a validated fixed list; and the UI is an original editorial design. All
-seed articles, comments, artwork and code were written for this project.
+HTML; categories are a validated fixed list; and the UI is an original, deliberately simple
+design. All seed articles, comments, artwork and code were written for this project.
 
 ---
 

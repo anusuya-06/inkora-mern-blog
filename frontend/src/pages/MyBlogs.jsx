@@ -5,7 +5,6 @@ import {
   FiEdit2,
   FiEdit3,
   FiEye,
-  FiFileText,
   FiMessageCircle,
   FiTrash2,
 } from 'react-icons/fi';
@@ -26,19 +25,19 @@ function MyBlogRow({ post, onRequestDelete }) {
   const commentCount = post.commentCount ?? 0;
 
   return (
-    <article className="card flex flex-col gap-4 p-4 transition hover:border-ink/15 hover:shadow-card sm:flex-row sm:gap-5 sm:p-5">
+    <article className="card flex flex-col gap-4 p-4 sm:flex-row sm:gap-5 sm:p-5">
       <Link
         to={to}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block h-40 w-full shrink-0 overflow-hidden rounded-lg bg-sand sm:h-28 sm:w-44 md:h-32 md:w-52"
+        className="relative block h-40 w-full shrink-0 overflow-hidden rounded-md bg-sand sm:h-28 sm:w-44 md:h-32 md:w-52"
       >
         <img
           src={resolveImageUrl(post.photo)}
           alt=""
           loading="lazy"
           onError={fallbackToDefaultCover}
-          className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]"
+          className="h-full w-full object-cover"
         />
       </Link>
 
@@ -48,14 +47,14 @@ function MyBlogRow({ post, onRequestDelete }) {
             <Link
               key={category}
               to={`/?category=${encodeURIComponent(category)}`}
-              className="eyebrow transition hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="text-xs font-medium text-accent transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {category}
             </Link>
           ))}
         </div>
 
-        <h2 className="mt-1.5 font-display text-[1.3rem] font-bold leading-snug tracking-[-0.01em] text-ink sm:text-[1.4rem]">
+        <h2 className="mt-1.5 text-lg font-bold leading-snug text-ink sm:text-xl">
           <Link
             to={to}
             className="transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
@@ -78,7 +77,7 @@ function MyBlogRow({ post, onRequestDelete }) {
           </span>
         </p>
 
-        <p className="mt-2 hidden line-clamp-2 font-serif text-[0.95rem] leading-relaxed text-muted md:block">
+        <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-muted md:block">
           {excerpt(post.desc, 180)}
         </p>
 
@@ -217,18 +216,11 @@ export default function MyBlogs() {
 
   return (
     <div className="container-site py-8 sm:py-12">
-      <div className="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow flex items-center gap-2.5">
-            <FiFileText aria-hidden="true" className="h-3.5 w-3.5" />
-            Your desk
-          </p>
-          <h1 className="mt-3 font-display text-[2.2rem] font-bold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.9rem]">
-            My <em className="italic text-accent">Blogs</em>
-          </h1>
-          <p className="mt-3 max-w-xl font-serif text-[1.05rem] leading-relaxed text-muted">
-            Every story you&apos;ve published, in one place. Revisit, refine or remove them whenever
-            you like.
+          <h1 className="text-2xl font-bold text-ink sm:text-3xl">My Blogs</h1>
+          <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
+            Every story you&apos;ve published, in one place. View, edit or delete them whenever you like.
           </p>
         </div>
         <Link to="/create-post" className="btn btn-primary btn-lg shrink-0 self-start sm:self-auto">

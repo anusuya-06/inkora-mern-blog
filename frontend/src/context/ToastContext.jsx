@@ -63,7 +63,7 @@ export function ToastProvider({ children }) {
             <div
               key={item.id}
               role={item.tone === 'error' ? 'alert' : 'status'}
-              className="animate-fade-up pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-lg border border-white/10 bg-ink px-4 py-3 text-sm text-white shadow-lift"
+              className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-lg border border-white/10 bg-ink px-4 py-3 text-sm text-white shadow-lg"
             >
               <Icon aria-hidden="true" className={`mt-0.5 h-[18px] w-[18px] shrink-0 ${tone.className}`} />
               <p className="min-w-0 flex-1 leading-snug">{item.message}</p>

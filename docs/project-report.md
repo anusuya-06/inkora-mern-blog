@@ -3,7 +3,7 @@
 **Project:** Inkora — "Ideas worth sharing."
 **Programme:** Thiranex Full Stack Development Internship
 **Task:** Task 4 — Blog Platform with Comments (MERN stack)
-**Report date:** 28 December 2026
+**Report date:** 28 December 2026 (revised 29 December 2026 after the plain-UI restyle)
 **Deadline:** 30 December 2026
 **Repository:** <https://github.com/anusuya-06/inkora-mern-blog>
 **Live demo:** Not deployed yet — see §8 and [`deployment-guide.md`](./deployment-guide.md). No live URL is claimed.
@@ -13,7 +13,7 @@
 ## Abstract
 
 Inkora is a complete blogging platform built strictly with the **MERN** stack — **MongoDB**,
-**Express**, **React** and **Node.js**. Readers can browse, search and filter an editorial feed
+**Express**, **React** and **Node.js**. Readers can browse, search and filter a clean story feed
 without an account. Registered users can publish stories with uploaded cover images, edit and
 delete their own work, maintain a public profile, and participate in threaded comments on any
 story. Story authors can moderate (delete) comments left on their stories.
@@ -28,11 +28,12 @@ computed comment counts.
 
 The project includes a development seed (4 fictional authors, 16 original stories, 48 comments
 and 8 topics), original generated SVG artwork, 73 real screenshots at seven viewports, a
-Postman collection and a full documentation set. On 28 December 2026 the automated suite passed
-**138 tests**: 42 backend API integration tests, 5 seed/idempotency tests, 49 frontend unit tests
-and 42 Playwright browser tests (34 functional + 8 screenshot-matrix tests). The Postman
-collection was executed with Newman (32 requests, 34 assertions, 0 failures). ESLint passes in
-both packages and the Vite production build succeeds.
+Postman collection and a full documentation set. On 28 December 2026 (frontend checks re-run
+29 December 2026 after the visual restyle) the automated suite passed **138 tests**: 42 backend
+API integration tests, 5 seed/idempotency tests, 49 frontend unit tests and 42 Playwright browser
+tests (34 functional + 8 screenshot-matrix tests). The Postman collection was executed with
+Newman (32 requests, 34 assertions, 0 failures). ESLint passes in both packages and the Vite
+production build succeeds.
 
 The only outstanding item is the public deployment, which depends on the owner's personal
 MongoDB Atlas and Render accounts; an exact step-by-step guide and a `render.yaml` Blueprint are
@@ -50,10 +51,12 @@ responsive reading and writing interface. The Thiranex Task 4 brief asks for a b
 with comments built with MERN, following the build areas demonstrated by the FullStack Snehasish
 tutorial while meeting stricter modern security, UX and documentation requirements.
 
-**Inkora** approaches the problem as an independent editorial magazine rather than a clone of a
-generic CRUD dashboard: long-form typography, a calm off-white palette, original cover artwork,
-clear author identity and a writing experience designed to keep the writer's attention on the
-story.
+**Inkora** approaches the problem as a straightforward independent blog rather than a clone of a
+generic CRUD dashboard: a calm off-white palette, readable long-form typography, original cover
+artwork, clear author identity and a deliberately plain, uncluttered interface that keeps the
+writer's attention on the story. On 29 December 2026 the UI was toned down by choice to a
+beginner-friendly look — single-column home grid, Inter headings, simple centered auth card, no
+featured spread, decorative shapes, drop caps or micro-labels.
 
 ### 1.2 Problem statement
 
@@ -82,7 +85,7 @@ Inkora therefore solves two problems together:
   ownership checks, rate limiting and security headers.
 - Implement Multer uploads safely (authentication before parsing, file type/signature validation,
   size limit, non-guessable filenames, cleanup of replaced/deleted uploads).
-- Deliver a distinctive, accessible, responsive editorial interface from 360 px to 1920 px.
+- Deliver a clean, accessible, responsive interface from 360 px to 1920 px.
 - Provide idempotent, dev-only seed data with original content and artwork.
 - Verify everything with real automated tests, real screenshots and honest documentation.
 - Prepare deployment assets (Atlas + Render) without asking for or storing account secrets.
@@ -164,7 +167,7 @@ rather than a copy: it deliberately replaces insecure or dated tutorial patterns
 | Plain Multer upload by MIME/name | Auth before Multer, MIME + extension + magic bytes, random name, path confinement, 5 MB cap | Blocks disguised or executable uploads and traversal |
 | HTML/markdown injected into pages | Dependency-free parser renders React text nodes, safe anchors only | Prevents stored XSS |
 | Separate `Category` collection | Validated fixed list of 8 topics in one shared constant | Simpler data model, matches the brief's 8 categories and multi-topic posts |
-| Copying the tutorial's UI | Original editorial design system | Deliverable requires a distinct, polished interface |
+| Copying the tutorial's UI | Original, deliberately simple design system | Deliverable requires a distinct interface; the owner chose a plain look over a polished editorial style |
 
 ---
 
@@ -327,9 +330,11 @@ touches `/images/uploads/…` — seeded covers and avatars are never deleted. E
   headings, `>` quotes, lists, bold/italic/code and http(s) links). Every token is rendered as
   React text nodes; raw HTML is never interpreted. Comments are plain text rendered by React.
 - **Design system:** paper `#FAF9F6`, surface `#FFFFFF`, ink `#191919`, muted `#626262`, accent
-  `#176B52`, accent hover `#10513E`, borders `#E5E5E0`; Playfair Display for headlines, Inter for
-  interface text, Source Serif 4 for story bodies; React Icons only; no purple gradients,
-  glassmorphism, emoji, fake metrics, lorem ipsum or external images.
+  `#176B52`, accent hover `#10513E`, borders `#E5E5E0`; Inter for headings and interface text,
+  Source Serif 4 for story bodies, Playfair Display only for the Inkora wordmark; deliberately
+  plain layout after the 29 Dec 2026 tone-down restyle (no featured spread, split auth artwork,
+  decorative background shapes, drop caps or uppercase micro-labels); React Icons only; no
+  purple gradients, glassmorphism, emoji, fake metrics, lorem ipsum or external images.
 - **Accessibility:** skip link, landmarks (`header`, `nav`, `main`, `footer`, `article`), labelled
   fields with `aria-invalid`/`aria-describedby`, visible focus rings, keyboard-operable topic
   chips and menus, focus-trapped dialogs, reduced-motion CSS.
@@ -351,9 +356,11 @@ The project followed an incremental, test-as-you-build approach in phases:
 | 5. Browser testing | Isolated Playwright stack (`inkora_e2e`), 34 functional tests, screenshot spec, visual review | **42 Playwright tests** pass, 73 screenshots reviewed |
 | 6. Documentation & delivery | README, `docs/*`, Postman collection, `render.yaml`, progress log, Git commits, GitHub push | Docs links checked, no secrets in Git |
 
-Work was recorded in [`PROGRESS.md`](../PROGRESS.md) with errors and fixes. All work happened on
-28 December 2026, two days before the deadline. NovaCart (Task 3) was kept in its own directory
-and was not modified.
+Work was recorded in [`PROGRESS.md`](../PROGRESS.md) with errors and fixes. The initial build and
+verification happened on 28 December 2026. On 29 December 2026, at the owner's request, the UI was
+toned down to a plain beginner-friendly style and the frontend checks, all 42 Playwright tests and
+all 73 screenshots plus the documentation were regenerated. NovaCart (Task 3) was kept in its own
+directory and was not modified.
 
 ### 5.2 Backend implementation highlights
 
@@ -391,13 +398,13 @@ and was not modified.
 
 | Screen | Implementation |
 |---|---|
-| Home | Editorial hero, topic chips, featured latest story, search field, card grid, pagination, skeleton loaders, empty/error states; URL-driven search/category/page |
+| Home | Plain "Latest stories" heading, topic chips, search field, single latest-stories card grid (all 10 first-page posts), pagination, skeleton loaders, empty/error states; URL-driven search/category/page |
 | PostDetails | Article with cover, topic chips, author line, reading time, formatted body, author card, related stories, comments; owner Edit/Delete with confirm dialog; safe handling of unknown category and missing posts |
 | PostForm / Create / Edit | Title, cover upload with progress/preview/remove, topic add/remove chips, description textarea with live word count and reading time, validation, preserved input, duplicate-submit guard, owner check on edit |
 | My Blogs | Author's stories with counts, pagination (6 per page), delete with confirmation; handles deletion on last page |
 | Profile | Keyed by route id; public view or owner tabs (Stories, Edit profile, Security, Danger); avatar upload/remove, bio/username update, password change, account deletion requiring password + explicit dialog |
-| Login / Register / LogOut | Split editorial auth layout, inline validation, redirect back to intended page, signed-in redirects, logout confirmation |
-| NotFound | Editorial 404 page with navigation back home |
+| Login / Register / LogOut | Centered bordered card auth layout, inline validation, redirect back to intended page, signed-in redirects, logout confirmation |
+| NotFound | Simple centered 404 card with navigation back home |
 
 The API client (`frontend/src/services/api.js`) centralises Axios configuration (`withCredentials`
 not needed same-origin, `X-CSRF-Token` header), CSRF bootstrap and one-time retry on CSRF failure,
@@ -410,7 +417,7 @@ resource.
   open web/developer tools/security), Lena Fischer (`lena_fischer`, design/typography/lifestyle),
   Kofi Mensah (`kofi_mensah`, connected devices/urban infrastructure/applied science).
 - **Stories:** 16 titles across the 8 topics, including "The Quiet Revolution Inside Small
-  Language Models" (featured latest, AI + Technology), "Why the Web Still Runs on Boring
+  Language Models" (newest story, AI + Technology), "Why the Web Still Runs on Boring
   Technology", "The Return of the Well-Made Book", "Slow Interfaces: Designing for Attention, Not
   Addiction", "Passkeys Are Finally Ready for Real Life", "The Sensor Networks Watching Over Our
   Water", "When Your Coffee Machine Joins the Botnet" and "How to Read a Typeface".
@@ -443,10 +450,10 @@ resource.
 | Backend lint | `cd backend && npm run lint` | Exit 0 |
 | Frontend unit tests | `cd frontend && npm run test:unit` | **49 passed, 0 failed** (4 files) |
 | Frontend lint | `cd frontend && npm run lint` | Exit 0 |
-| Production build | `cd frontend && npm run build` | Success (~1.43 s; JS 474.67 kB / gzip 139.13 kB; CSS 59.92 kB / gzip 11.33 kB) |
+| Production build | `cd frontend && npm run build` | Success (~1.8 s; JS 458.52 kB / gzip 135.98 kB; CSS 52.15 kB / gzip 10.05 kB) |
 | Playwright functional | `cd frontend && npx playwright test e2e/0*.spec.js` | **34 passed** |
 | Playwright screenshots | `cd frontend && npm run screenshots` | **8 passed**, 73 PNGs |
-| Full combined Playwright run | `cd frontend && npx playwright test --reporter=line` | **42 passed, 0 failed** (3.0 min) |
+| Full combined Playwright run | `cd frontend && npx playwright test --reporter=line` | **42 passed, 0 failed** (2.5 min; re-run after 29 Dec restyle) |
 | Postman collection (headless) | `newman run docs/postman-collection.json` (Newman 6.2.3) | **32 requests, 32 test scripts, 34 assertions — 0 failures** (4 s) |
 | API health | `GET http://127.0.0.1:5000/api/health` | `200`, `status: ok`, `database: connected` |
 | Dev servers | Express `:5000`, Vite `:5173` | Both reachable (`200`) |
@@ -609,8 +616,8 @@ stories should be created through the live site.
 ## 10. Conclusion
 
 Inkora satisfies the Thiranex Task 4 brief for a blog platform with comments using the strict
-MERN stack. It goes beyond a basic CRUD implementation by combining a complete editorial reading
-and writing experience with modern authentication, CSRF protection, hardened Multer uploads,
+MERN stack. It goes beyond a basic CRUD implementation by combining a complete reading and
+writing experience with modern authentication, CSRF protection, hardened Multer uploads,
 ownership enforcement, validation, rate limiting and security headers. Its data model is simple
 but consistent, its seed data is original and safe to re-run, and its behaviour is supported by
 138 real automated tests, 73 real screenshots, clean linting and a successful production build.

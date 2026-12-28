@@ -278,9 +278,9 @@ export async function openAccountMenu(page) {
 
 export async function gotoFirstArticle(page) {
   await page.goto('/');
-  const featured = page.getByTestId('featured-story');
-  await expect(featured).toBeVisible();
-  await featured.getByRole('link', { name: /Read the story/ }).click();
+  const firstCard = page.locator('main article').first();
+  await expect(firstCard).toBeVisible();
+  await firstCard.locator('h3 a').click();
   await expect(page).toHaveURL(/\/posts\/[a-f0-9]{24}$/);
   await expect(page.locator('h1')).toBeVisible();
 }

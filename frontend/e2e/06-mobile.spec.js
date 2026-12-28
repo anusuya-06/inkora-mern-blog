@@ -35,8 +35,8 @@ async function mobileLogin(page, { email, password }) {
 test.describe('Mobile experience (390×844 and 360×800)', () => {
   test('guest navigation: menu, mobile search and every public page fit the viewport', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByTestId('featured-story')).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1, name: /Ideas worth sharing/i })).toBeVisible();
+    await expect(page.locator('main article').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Latest stories', exact: true })).toBeVisible();
 
     // Desktop-only controls are hidden, mobile controls are shown.
     await expect(page.locator('#navbar-search-desktop')).toBeHidden();

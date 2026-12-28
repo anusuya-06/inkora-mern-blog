@@ -32,8 +32,8 @@ mention the MERN architecture, security and tests.
 
 | Time | Screen / action | What to say |
 |---|---|---|
-| **0:00–0:10** | Home page (`/`) | "Hi, this is **Inkora** — an editorial blog platform built with the **MERN stack**: MongoDB, Express, React and Node. Ideas worth sharing." |
-| **0:10–0:28** | Scroll the featured story; point at topic chips; type `calm` in the navbar search and press Enter | "The homepage is driven entirely by the REST API — featured story, latest posts, authors, dates, topics and comment counts. Search and topics live in the URL, so results are shareable and paginated." |
+| **0:00–0:10** | Home page (`/`) | "Hi, this is **Inkora** — a blog platform built with the **MERN stack**: MongoDB, Express, React and Node. Ideas worth sharing." |
+| **0:10–0:28** | Scroll the story grid; point at topic chips; type `calm` in the navbar search and press Enter | "The homepage is driven entirely by the REST API — latest posts, authors, dates, topics and comment counts. Search and topics live in the URL, so results are shareable and paginated." |
 | **0:28–0:45** | Open the first result (*Slow Interfaces*); scroll to comments | "Anyone can read a story and its comments. As a guest I can't post — I'm invited to log in. Note the reading time, the typography and the clean comment thread." |
 | **0:45–1:00** | Click **Log in** in the comments area, sign in as Maya (it returns to this story); post a short comment, then edit it | "Logging in sets an **httpOnly JWT cookie** — no token is ever kept in localStorage. Comments and edits are protected by CSRF tokens and checked on the server. Maya can edit her own comment; as the story author she can also moderate others'." |
 | **1:00–1:30** | Click **Write** → type a title and a short paragraph (point at the live word counter) → choose two topics → optionally upload the cover image → click **Publish story** | "Publishing a story: title, cover with preview, multiple topics, and a large writing area with a live word count and reading time. The image is uploaded with **Multer** — authenticated first, JPEG/PNG/WebP only, 5 MB max, random filename and real file-signature validation." |

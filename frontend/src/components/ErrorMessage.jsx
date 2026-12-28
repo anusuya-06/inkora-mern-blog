@@ -10,7 +10,7 @@ export default function ErrorMessage({
   return (
     <div
       role="alert"
-      className={`flex flex-col items-start gap-4 rounded-xl border border-danger/20 bg-danger-soft p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 ${className}`}
+      className={`flex flex-col items-start gap-4 rounded-lg border border-danger/20 bg-danger-soft p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 ${className}`}
     >
       <div className="flex items-start gap-3">
         <FiAlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-danger" />

@@ -95,9 +95,8 @@ export default function Register() {
 
   return (
     <AuthShell
-      eyebrow="Join the journal"
       title="Create your Inkora account"
-      subtitle="A free account lets you publish stories, join the conversation and keep your writing in one calm place."
+      subtitle="Create a free account to publish stories and join the conversation."
       footer={
         <p>
           Already have an account?{' '}

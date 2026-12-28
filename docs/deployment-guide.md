@@ -36,7 +36,7 @@ you choose to (the only reason would be persistent upload storage, see §6).
 
 ## 2. Prerequisites
 
-1. The repository pushed to GitHub (see the final delivery report for the exact URL) with
+1. The public repository <https://github.com/anusuya-06/inkora-mern-blog> (branch `main`) with
    `render.yaml`, `backend/package-lock.json` and `frontend/package-lock.json` committed.
 2. A **MongoDB Atlas** account — <https://www.mongodb.com/cloud/atlas/register>.
 3. A **Render** account — <https://dashboard.render.com/register> (sign in with GitHub so the
@@ -198,7 +198,7 @@ prefer.
    - `/` shows Inkora's homepage with the empty state ("No stories yet") on a fresh database — not
      an error screen.
    - `/login`, `/register`, `/posts/123` (missing id), `/some-unknown-route` show the SPA pages
-     (the last one the editorial 404 page), not Express "Cannot GET".
+     (the last one the Inkora 404 page), not Express "Cannot GET".
 4. **Account flow**
    - Register a new account (use a real email you control; it is never sent anywhere).
    - Reload — you should stay logged in.

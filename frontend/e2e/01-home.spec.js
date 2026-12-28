@@ -1,16 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Home, search and topic filters', () => {
-  test('renders the editorial hero, featured story and latest grid from the API', async ({ page }) => {
+  test('renders the latest stories grid from the API', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { level: 1, name: /Ideas worth sharing/i })).toBeVisible();
-    await expect(page.getByTestId('featured-story')).toContainText('Featured story');
-    await expect(page.getByTestId('featured-story')).toContainText('The Quiet Revolution');
-    await expect(page.getByTestId('featured-story').getByRole('link', { name: 'Read the story' })).toBeVisible();
-
-    await expect(page.getByRole('heading', { name: 'Latest stories', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Latest stories', exact: true })).toBeVisible();
     await expect(page.locator('main article')).toHaveCount(10);
+    await expect(page.locator('main article').first()).toContainText('The Quiet Revolution');
     await expect(page.getByText('16 stories', { exact: true }).first()).toBeVisible();
 
     // Covers come from the Express static folder and must actually load. Cards
@@ -38,18 +34,18 @@ test.describe('Home, search and topic filters', () => {
     await expect(page).toHaveURL(/\/?\?page=2$/);
     await expect(page.getByText('Page 2 of 2').first()).toBeVisible();
     await expect(page.locator('main article')).toHaveCount(6);
-    await expect(page.getByTestId('featured-story')).toHaveCount(0);
+    await expect(page.locator('main article').first()).not.toContainText('The Quiet Revolution');
     await expect(page.getByRole('button', { name: 'Next page' })).toBeDisabled();
 
     await page.getByRole('button', { name: 'Previous page' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByTestId('featured-story')).toBeVisible();
+    await expect(page.locator('main article').first()).toContainText('The Quiet Revolution');
 
     await page.goto('/?page=999');
     await expect(page.getByRole('heading', { name: 'Nothing on this page' })).toBeVisible();
     await page.getByRole('button', { name: 'Back to page 1' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByTestId('featured-story')).toBeVisible();
+    await expect(page.locator('main article').first()).toContainText('The Quiet Revolution');
   });
 
   test('search updates the URL, keeps the query in the navbar and shows matching stories', async ({ page }) => {
@@ -84,7 +80,7 @@ test.describe('Home, search and topic filters', () => {
 
     await page.getByRole('button', { name: 'Clear filters' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByTestId('featured-story')).toBeVisible();
+    await expect(page.locator('main article').first()).toBeVisible();
   });
 
   test('topic chips filter the home page through URL parameters', async ({ page }) => {
@@ -92,7 +88,6 @@ test.describe('Home, search and topic filters', () => {
     await page.getByRole('button', { name: 'Design', exact: true }).click();
     await expect(page).toHaveURL(/\/\?category=Design$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Design' })).toBeVisible();
-    await expect(page.getByTestId('featured-story')).toHaveCount(0);
 
     const cards = page.locator('main article');
     const count = await cards.count();
@@ -127,15 +122,15 @@ test.describe('Home, search and topic filters', () => {
     await expect(page.getByText('Unknown topic “Underwater Basketweaving”')).toBeVisible();
     await expect(page.getByText('0 stories — unknown topic')).toBeVisible();
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(page.getByTestId('featured-story')).toBeVisible();
+    await expect(page.locator('main article').first()).toBeVisible();
   });
 
   test('unknown routes render the 404 page', async ({ page }) => {
     await page.goto('/this/page/does/not/exist');
     await expect(page.getByRole('heading', { name: /couldn't find that page/i })).toBeVisible();
-    await expect(page.getByText('Error 404')).toBeVisible();
+    await expect(page.getByText('404', { exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'Back to home' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByTestId('featured-story')).toBeVisible();
+    await expect(page.locator('main article').first()).toBeVisible();
   });
 });

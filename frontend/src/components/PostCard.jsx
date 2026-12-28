@@ -4,7 +4,7 @@ import { fallbackToDefaultCover, resolveImageUrl } from '../services/api';
 import { excerpt, formatDate, getAuthor, getReadingTime } from '../utils/format';
 import Avatar from './Avatar';
 
-/** Editorial story card used in the home grid, profiles and related lists. */
+/** Story card used in the home grid, profiles and related lists. */
 export default function PostCard({ post }) {
   const author = getAuthor(post);
   const authorId = author?._id;
@@ -12,7 +12,7 @@ export default function PostCard({ post }) {
   const to = `/posts/${post._id}`;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition duration-200 hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-card">
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition hover:border-ink/20">
       <Link to={to} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/9] overflow-hidden bg-sand">
         <img
           src={resolveImageUrl(post.photo)}
@@ -20,7 +20,7 @@ export default function PostCard({ post }) {
           loading="lazy"
           decoding="async"
           onError={fallbackToDefaultCover}
-          className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover"
         />
       </Link>
 
@@ -30,14 +30,14 @@ export default function PostCard({ post }) {
             <Link
               key={category}
               to={`/?category=${encodeURIComponent(category)}`}
-              className="eyebrow transition hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="text-xs font-medium text-accent transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {category}
             </Link>
           ))}
         </div>
 
-        <h3 className="mt-2.5 font-display text-[1.35rem] font-bold leading-[1.22] tracking-[-0.01em] text-ink">
+        <h3 className="mt-2 text-lg font-bold leading-snug text-ink">
           <Link
             to={to}
             className="transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
@@ -46,7 +46,7 @@ export default function PostCard({ post }) {
           </Link>
         </h3>
 
-        <p className="mt-2.5 line-clamp-3 font-serif text-[0.975rem] leading-relaxed text-muted">
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
           {excerpt(post.desc, 165)}
         </p>
 

@@ -9,7 +9,7 @@ the actual code so you can open the file if the examiner asks to see it.
 
 Inkora is a full-stack blogging platform where readers can browse and search stories without an
 account, and registered users can publish, edit and delete their own stories and join the
-discussion through comments. It is built as an editorial-style magazine ("Ideas worth sharing.")
+discussion through comments. It is built as a clean, straightforward blog ("Ideas worth sharing.")
 for **Thiranex Full Stack Development Internship — Task 4**.
 
 ### 2. What does MERN stand for, and where is each part in your project?

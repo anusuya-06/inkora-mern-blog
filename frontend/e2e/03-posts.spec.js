@@ -114,14 +114,14 @@ test.describe('Writing, editing and deleting stories', () => {
       await expect(page.getByText(`Written by`)).toBeVisible();
       await expect(page.getByRole('link', { name: creds.username }).first()).toBeVisible();
 
-      // Markdown renders into real editorial elements.
+      // Markdown renders into real article elements.
       const body = page.locator('.article-body');
       await expect(body.getByRole('heading', { level: 2, name: 'Start with the default' })).toBeVisible();
       await expect(body.locator('blockquote')).toContainText('Every notification is a promise to interrupt someone.');
       await expect(body.locator('ul li')).toHaveCount(2);
       await expect(body.locator('p').first()).toContainText('Calm tools respect attention');
 
-      // Categories appear as eyebrow links and chips; comment count starts at zero.
+      // Categories appear as links and chips; comment count starts at zero.
       await expect(page.getByRole('link', { name: 'Technology', exact: true }).first()).toBeVisible();
       await expect(page.getByRole('link', { name: 'Web Development', exact: true }).first()).toBeVisible();
       await expect(page.getByRole('link', { name: /0 comments/ })).toBeVisible();
@@ -169,7 +169,7 @@ test.describe('Writing, editing and deleting stories', () => {
 
       await loginViaUi(page, creds);
       await page.goto(`/edit-post/${postId}`);
-      await expect(page.getByRole('heading', { level: 1, name: /Polish your story/i })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: /Edit your story/i })).toBeVisible();
 
       // The form is prefilled from the stored story.
       await expect(page.locator('#post-title')).toHaveValue('Notes on building calmer software');

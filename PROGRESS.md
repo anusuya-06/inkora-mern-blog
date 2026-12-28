@@ -3,7 +3,8 @@
 > Living log for **Thiranex Full Stack Development Internship — Task 4 (Blog Platform with Comments)**.
 > Project: **Inkora** — "Ideas worth sharing." A strict MERN (MongoDB, Express, React, Node.js)
 > blogging platform with comments, httpOnly-cookie JWT authentication and Multer image uploads.
-> Started and completed locally: 2026-12-28. Deadline: 2026-12-30.
+> Started and completed locally: 2026-12-28; UI simplified to a plain style on 2026-12-29.
+> Deadline: 2026-12-30.
 > Location: `D:\New folder\anusuya-portfolio\inkora` — kept completely separate from NovaCart
 > (Task 3, untouched).
 
@@ -88,16 +89,20 @@ Authentication is one stateless JWT-in-httpOnly-cookie system; no tokens or pass
 - [x] Frontend: 10 pages (Home, PostDetails, CreatePost, EditPost, MyBlogs, Profile, Login,
   Register, LogOut, NotFound), 17 components, `UserContext`, `ToastContext`, `services/api.js`
   (Axios + CSRF retry), format/validation/story/pagination utilities
-- [x] Design system: `#FAF9F6` paper, `#FFFFFF` surface, `#191919` ink, `#626262` muted,
-  `#176B52` accent (`#10513E` hover), `#E5E5E0` borders; Playfair Display / Inter / Source Serif 4;
-  React Icons only; accessible focus states, skip link, dialogs with focus trap, reduced motion
+- [x] Design system (simplified 2026-12-29): `#FAF9F6` paper, `#FFFFFF` surface, `#191919` ink,
+  `#626262` muted, `#176B52` accent (`#10513E` hover), `#E5E5E0` borders; Inter for headings and
+  interface text, Source Serif 4 for story bodies, Playfair Display only for the Inkora wordmark;
+  plain one-column home grid, centered auth card, no decorative shapes, drop caps or uppercase
+  micro-labels; React Icons only; accessible focus states, skip link, dialogs with focus trap,
+  reduced motion
 - [x] Backend integration tests: **47/47 passing** (42 API + 5 seed)
 - [x] Frontend unit tests: **49/49 passing** (4 files)
 - [x] ESLint clean in `backend/` and `frontend/` (including e2e specs)
-- [x] Production build: succeeds (~1.43 s; main JS 474.67 kB / gzip 139.13 kB, CSS 59.92 kB /
-  gzip 11.33 kB)
-- [x] Playwright e2e: **42/42 passing** (34 functional + 8 screenshot tests; final combined run
-  3.0 min) plus 73 PNGs (30 desktop, 43 mobile; 10.67 MB) inspected for layout and typography
+- [x] Production build: succeeds (~1.8 s; main JS 458.52 kB / gzip 135.98 kB, CSS 52.15 kB /
+  gzip 10.05 kB)
+- [x] Playwright e2e: **42/42 passing** (34 functional + 8 screenshot tests; combined run 2.5 min)
+  plus 73 regenerated PNGs (30 desktop 4.14 MB, 43 mobile 4.44 MB; 8.59 MB total) inspected for
+  layout and typography
 - [x] Documentation: `README.md`, `docs/project-report.md`, `api-documentation.md`,
   `database-schema.md`, `architecture.md` (Mermaid diagrams), `requirement-checklist.md`,
   `testing-report.md`, `viva-questions.md` (25 Q&A), `demo-script.md` (2 min),
@@ -110,7 +115,25 @@ Authentication is one stateless JWT-in-httpOnly-cookie system; no tokens or pass
 - [ ] Live deployment — **not done** (needs the owner's MongoDB Atlas + Render accounts; manual
   steps documented; no live URL claimed)
 
-## Tests executed — actual results (2026-12-28)
+### Restyle — plain, beginner-friendly UI (2026-12-29)
+
+- Scope chosen by the owner: **tone down only** — keep the palette, fonts, routing and features,
+  remove the most polished touches.
+- Removed: large serif hero headline, featured story spread, dark split auth artwork, decorative
+  background circles, drop caps, uppercase eyebrow/tracking micro-labels, CTA banner and italic
+  accents; global headings now use Inter, cards use smaller radii and flatter styling.
+- Simplified: `Home.jsx` shows one plain "Latest stories" heading and the regular grid (all 10
+  first-page posts, featured spread and its skeleton removed); `AuthShell.jsx` is a single
+  centered bordered card; `Footer.jsx` has three columns with plain headings; `NotFound.jsx`,
+  `LogOut.jsx`, `Profile.jsx`, `PostDetails.jsx`, `Comment.jsx`, `PostCard.jsx`, `PostForm.jsx`,
+  `CreatePost.jsx`, `EditPost.jsx`, `MyBlogs.jsx` and global `index.css` were toned down to match.
+- Updated Playwright selectors/text assertions (`featured-story` test id removed, first-card
+  selectors, "Edit your story" heading, 404 check) and regenerated all 73 screenshots.
+- Re-verified on 2026-12-29: frontend ESLint exit 0, Vitest **49/49**, Vite build success
+  (~1.8 s; JS 458.52 kB / gzip 135.98 kB, CSS 52.15 kB / gzip 10.05 kB), Playwright
+  **42/42** (2.5 min), 73 PNGs = 8.59 MB. Backend code was untouched.
+
+## Tests executed — actual results (2026-12-28; frontend re-verified 2026-12-29)
 
 | Suite | Command | Result |
 |---|---|---|
@@ -119,10 +142,10 @@ Authentication is one stateless JWT-in-httpOnly-cookie system; no tokens or pass
 | Backend ESLint | `cd backend && npm run lint` | exit 0, 0 problems |
 | Frontend unit (Vitest, Node environment) | `cd frontend && npm run test:unit` | **49 passed, 0 failed** in 4 files |
 | Frontend ESLint (src, e2e, config) | `cd frontend && npm run lint` | exit 0, 0 problems |
-| Frontend production build | `cd frontend && npm run build` | success (~1.43 s), no warnings |
+| Frontend production build | `cd frontend && npm run build` | success (~1.8 s), no warnings; JS 458.52 kB (gzip 135.98 kB), CSS 52.15 kB (gzip 10.05 kB) |
 | Playwright e2e functional (`e2e/01`–`07`) | `cd frontend && npx playwright test e2e/0*.spec.js` | **34 passed**, 0 failed |
 | Playwright screenshots (`e2e/screenshots.spec.js`) | `cd frontend && npm run screenshots` | **8 passed** (7 viewports + matrix check), 73 files |
-| Full combined Playwright run | `cd frontend && npx playwright test --reporter=line` | **42 passed, 0 failed** (3.0 min) |
+| Full combined Playwright run | `cd frontend && npx playwright test --reporter=line` | **42 passed, 0 failed** (2.5 min; re-run after 29 Dec restyle) |
 | Postman collection headless | `newman run docs/postman-collection.json` | **44 requests, 32 test scripts, 34 assertions — 0 failures** (4 s) |
 | Manual/browser smoke checks | Chrome via Playwright against dev server + production preview | home, register, login, article, search, 404, create/edit, comments, profile |
 | Dev API + health | `GET http://127.0.0.1:5000/api/health` | `200`, `status: ok`, `database: connected` |
@@ -142,16 +165,17 @@ correctly); Playwright webserver output includes `NO_COLOR` notices.
   renders pagination independently; `Home` passes `posts={[]}` on out-of-range pages.
 - Unknown `?category=` showed a 400 error state → `Home` derives unknown categories locally and
   shows a clean empty state; lint rule against set-state-in-effect resolved the same way.
-- Featured cover cropped by `object-cover` → generated artwork is matted at 16:9 on the sand tone
+- Cover artwork cropped by `object-cover` → generated artwork is matted at 16:9 on the sand tone
   so the full illustration stays visible.
 - Playwright test JPEG fixture lacked decodable pixels → replaced with a real decodable 1×1
   JPEG; e2e-created stories attach uploaded covers at creation because orphaned uploads are
   deleted on replace.
 - Strict-mode locator collisions (Log in / Delete / username) → scoped to header, article,
   comments region and Account menu.
-- Screenshot spec: wrong edit heading assertion fixed to "Polish your story"; comments jump uses
-  `scrollIntoView({ block: 'start' })` to respect navbar offset; draft inputs reset scroll
-  position on mobile captures; lazy images preloaded before full-page captures.
+- Screenshot spec: edit heading assertion fixed to match the page heading (later renamed from
+  "Polish your story" to "Edit your story" in the 29 Dec restyle, with the spec updated too);
+  comments jump uses `scrollIntoView({ block: 'start' })` to respect navbar offset; draft inputs
+  reset scroll position on mobile captures; lazy images preloaded before full-page captures.
 - Postman 404 assertion used a header/regex matcher that failed in Newman → switched to checking
   the `Content-Type` header value contains `application/json`; full Newman rerun passed.
 

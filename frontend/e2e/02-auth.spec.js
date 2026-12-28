@@ -49,7 +49,7 @@ test.describe('Registration, login and sessions', () => {
     await registerViaUi(page, user);
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByText(`Welcome to Inkora, ${user.username}!`)).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1, name: /Ideas worth sharing/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Latest stories', exact: true })).toBeVisible();
 
     // Session lives in an httpOnly cookie — never in browser storage.
     const cookies = await context.cookies();

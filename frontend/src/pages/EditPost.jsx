@@ -113,7 +113,7 @@ export default function EditPost() {
   return (
     <div className="container-site py-8 sm:py-12">
       <div className="mx-auto max-w-4xl">
-        <div className="mb-8 sm:mb-10">
+        <div className="mb-8">
           <Link
             to={`/posts/${post._id}`}
             className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-muted transition hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
@@ -121,16 +121,9 @@ export default function EditPost() {
             <FiArrowLeft aria-hidden="true" className="h-4 w-4" />
             Back to story
           </Link>
-          <p className="eyebrow mt-6 flex items-center gap-2.5">
-            <FiEdit3 aria-hidden="true" className="h-3.5 w-3.5" />
-            Editing
-          </p>
-          <h1 className="mt-3 font-display text-[2.2rem] font-bold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.9rem]">
-            Polish your <em className="italic text-accent">story</em>
-          </h1>
-          <p className="mt-3 max-w-2xl font-serif text-[1.05rem] leading-relaxed text-muted">
-            Refine the title, swap the cover or tighten a paragraph. Your original publish date and
-            comments stay exactly as they are.
+          <h1 className="mt-4 text-2xl font-bold text-ink sm:text-3xl">Edit your story</h1>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">
+            Update the title, cover or text. Your original publish date and comments stay the same.
           </p>
         </div>
 

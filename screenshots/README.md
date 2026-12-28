@@ -36,7 +36,7 @@ Tailwind's `lg` breakpoint (1024 px). At 768 px the header uses its tablet layou
 | `search` | `/?search=calm` | Guest, 2 matching results | Viewport |
 | `login` | `/login` | Guest | Viewport |
 | `register` | `/register` | Guest | Viewport |
-| `article` | `/posts/:id` | Signed in as `maya_iyer`, featured story | Viewport |
+| `article` | `/posts/:id` | Signed in as `maya_iyer`, newest seeded story | Viewport |
 | `comments` | same story, scrolled to `#comments` | Signed in as `maya_iyer` (owner), 3 comments | Viewport |
 | `create` | `/create-post` | Signed in, partially filled draft | Full page |
 | `edit` | `/edit-post/:id` | Signed in as owner, prefilled story | Full page |
@@ -58,9 +58,11 @@ Every capture passes these assertions before the file is written:
 5. **Complete matrix** — a final test confirms all 73 expected files exist and are > 6 KB.
 
 The capture spec was run repeatedly while refining the UI. Issues found during visual inspection
-(horizontal overflow on narrow screens, the featured artwork being cropped, mobile comments
+(horizontal overflow on narrow screens, the cover artwork being cropped, mobile comments
 landing mid-form, and long draft inputs showing their tail instead of the first line) were fixed
-in the application or capture logic and then re-captured.
+in the application or capture logic and then re-captured. The whole set was re-captured on
+29 December 2026 after the UI was simplified to a plain, beginner-friendly style (73 PNGs,
+8.59 MB: desktop 4.14 MB, mobile 4.44 MB).
 
 ## Regenerating
 

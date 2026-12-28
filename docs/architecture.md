@@ -6,7 +6,7 @@ Inkora is a classic three-tier **MERN** application:
 - **Express (Node.js)** exposes a stateless JSON REST API, authenticates requests with a JWT in an
   httpOnly cookie, validates input and stores uploaded images on disk with Multer.
 - **React** (Vite + Tailwind CSS) is a single-page application that consumes the API through
-  Axios and renders the editorial reading and writing experience.
+  Axios and renders the reading and writing experience.
 
 ```
 ┌──────────────────────────── Browser ────────────────────────────┐
@@ -46,7 +46,7 @@ and `COOKIE_SECURE=true`.
 ```mermaid
 flowchart LR
     subgraph Client["Browser — React SPA"]
-        UI["Pages and components<br/>Playfair · Inter · Source Serif"]
+        UI["Pages and components<br/>Inter · Source Serif · Playfair wordmark"]
         CTX["Context API<br/>UserContext · ToastContext"]
         API["services/api.js<br/>Axios + CSRF interceptor"]
         UI --> CTX
@@ -340,7 +340,7 @@ frontend/src
 │   ├── Navbar.jsx           Responsive header: desktop nav, tablet/mobile search, avatar Menu,
 │   │                        mobile drawer (#mobile-menu), mobile search panel
 │   ├── Menu.jsx             Accessible avatar dropdown (Profile, My Blogs, Log out)
-│   ├── Footer.jsx           Editorial footer with topic links
+│   ├── Footer.jsx           Simple footer with topic links
 │   ├── PostCard.jsx         Story card (cover, topics, title, excerpt, author, date, comments)
 │   ├── HomePosts.jsx        Grid/list of PostCards + empty state + pagination
 │   ├── Pagination.jsx       Numbered pagination with Previous/Next and ellipsis
@@ -349,19 +349,19 @@ frontend/src
 │   ├── Comment.jsx          Comment list, add/edit/delete, moderation, counts
 │   ├── StoryContent.jsx     Safe renderer for paragraphs, headings, quotes, lists
 │   ├── ConfirmDialog.jsx    Modal with focus trap, Escape handling, danger variant
-│   ├── AuthShell.jsx        Split-screen layout for Login and Register
+│   ├── AuthShell.jsx        Centered card layout for Login and Register
 │   ├── Avatar.jsx           Picture with initials fallback
-│   ├── Loader.jsx           Skeletons: featured, cards, article, list, page
+│   ├── Loader.jsx           Skeletons: cards, article, list, page loader
 │   ├── EmptyState.jsx / ErrorMessage.jsx / ProtectedRoute.jsx / ScrollToTop.jsx
 ├── pages/
-│   ├── Home.jsx             Editorial hero, topic chips, featured story, search, pagination
+│   ├── Home.jsx             Plain heading, topic chips, latest story grid, search, pagination
 │   ├── PostDetails.jsx      Article, author card, related stories, comments, owner actions
 │   ├── CreatePost.jsx / EditPost.jsx   Wrap PostForm with API calls and guards
 │   ├── MyBlogs.jsx          Owner's stories with stats, pagination and delete
 │   ├── Profile.jsx          Public profile + owner tabs (Stories, Edit profile, Security, Danger)
 │   ├── Login.jsx / Register.jsx         Auth forms with field validation and redirect-back
 │   ├── LogOut.jsx           Confirmation page for signing out
-│   └── NotFound.jsx         Editorial 404 page
+│   └── NotFound.jsx         Simple 404 page
 └── index.css                Tailwind layers + design tokens and component classes
 ```
 
@@ -369,7 +369,7 @@ frontend/src
 
 | Route | Access | Page |
 |---|---|---|
-| `/` | Public | Home — hero, topics, featured, latest grid; reads `?search=`, `?category=`, `?page=` |
+| `/` | Public | Home — heading, topic chips, latest story grid; reads `?search=`, `?category=`, `?page=` |
 | `/login`, `/register` | Guests (signed-in visitors are redirected to `redirect` or `/`) | Login, Register |
 | `/posts/:id` | Public | PostDetails |
 | `/profile/:id` | Public (owner sees extra tabs and email) | Profile |
@@ -403,9 +403,13 @@ frontend/src
 | `sand` / `accent-soft` | warm neutral / pale green | Illustration mats and highlights |
 | `danger` / `danger-soft` | red tones | Destructive confirmation UI |
 
-- **Typography:** Playfair Display (headlines), Inter (interface), Source Serif 4 (article
-  reading) loaded as bundled Fontsource variable fonts — no external font requests, so the CSP
-  stays strict and offline development renders correctly.
+- **Typography:** Inter (headings and interface), Source Serif 4 (article reading and pull
+  quotes) and Playfair Display (Inkora wordmark only) loaded as bundled Fontsource variable
+  fonts — no external font requests, so the CSP stays strict and offline development renders
+  correctly.
+- **Plain styling (simplified 29 Dec 2026):** single-column home grid with Inter headings, no
+  featured spread, no decorative background shapes or drop caps, no uppercase tracked
+  micro-labels, and a centered bordered auth card; flatter cards with `rounded-lg` corners.
 - **Icons:** `react-icons` only (Feather-style line icons).
 - **Layout:** `max-w-site` 1240 px containers; `.article-body` constrained to a readable
   ~720 px measure; responsive grids from 1 to 3 columns.
@@ -477,7 +481,7 @@ MongoDB Atlas (free cluster, 512 MB)  ◄── mongodb+srv://… ──  Render
   instance. Horizontal scaling or free-tier persistence would require object storage such as S3
   or Cloudinary (not implemented to keep the stack strictly MERN with Multer).
 - **Search:** escaped case-insensitive regular expressions on three fields are sufficient for a
-  small editorial site. Atlas Search or a text index with stemming would be the next step for
+  small blog. Atlas Search or a text index with stemming would be the next step for
   large collections and would change plural matching behaviour.
 - **Tokens:** logout clears the cookie but does not revoke that single token server-side; password
   change revokes all sessions. A per-session denylist is intentionally omitted to stay stateless.

@@ -235,7 +235,8 @@ test.describe('Two-user journey', () => {
       await expect(readerPage.getByText('The story may have been removed by its author')).toBeVisible();
       await readerPage.getByRole('link', { name: 'Explore stories' }).click();
       await expect(readerPage).toHaveURL(/\/$/);
-      await expect(readerPage.getByTestId('featured-story')).toBeVisible();
+      await expect(readerPage.getByRole('heading', { level: 1, name: 'Latest stories', exact: true })).toBeVisible();
+      await expect(readerPage.locator('main article').first()).toBeVisible();
       postId = null;
 
       // The author is still signed in after the deletion and can keep browsing.

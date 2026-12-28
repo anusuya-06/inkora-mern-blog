@@ -67,7 +67,7 @@ function CommentItem({
               {author.username || 'Reader'}
             </Link>
             {isPostAuthor && (
-              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-accent-hover">
+              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-hover">
                 Author
               </span>
             )}
@@ -92,7 +92,7 @@ function CommentItem({
                 maxLength={LIMITS.commentMax}
                 aria-invalid={editError ? 'true' : undefined}
                 aria-describedby={editError ? `edit-comment-error-${comment._id}` : undefined}
-                className={`input resize-y font-serif text-base leading-relaxed ${editError ? 'input-error' : ''}`}
+                className={`input resize-y text-[15px] leading-relaxed ${editError ? 'input-error' : ''}`}
               />
               {editError && (
                 <p id={`edit-comment-error-${comment._id}`} role="alert" className="field-error">
@@ -111,7 +111,7 @@ function CommentItem({
             </div>
           ) : (
             <>
-              <p className="mt-1.5 whitespace-pre-line break-words font-serif text-[1.02rem] leading-relaxed text-ink/90">
+              <p className="mt-1.5 whitespace-pre-line break-words text-[15px] leading-relaxed text-ink/90">
                 {comment.comment}
               </p>
               {(isOwn || canDelete) && (
@@ -315,15 +315,9 @@ export default function Comment({ postId, postAuthorId, initialCount = 0, onCoun
   return (
     <section aria-labelledby="comments-heading">
       <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow">Discussion</p>
-          <h2
-            id="comments-heading"
-            className="mt-2 font-display text-[1.8rem] font-bold tracking-[-0.01em] text-ink sm:text-[2rem]"
-          >
-            Comments
-          </h2>
-        </div>
+        <h2 id="comments-heading" className="text-xl font-bold text-ink sm:text-2xl">
+          Comments
+        </h2>
         <span
           data-testid="comment-count"
           className="shrink-0 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-muted"
@@ -333,7 +327,7 @@ export default function Comment({ postId, postAuthorId, initialCount = 0, onCoun
       </div>
 
       {user ? (
-        <form onSubmit={handleSubmit} noValidate className="mt-6 rounded-xl border border-line bg-surface p-5 sm:p-6">
+        <form onSubmit={handleSubmit} noValidate className="mt-6 rounded-lg border border-line bg-surface p-5 sm:p-6">
           <div className="flex items-start gap-3.5">
             <Avatar src={user.profilePicture} name={user.username} size="md" className="mt-6 hidden sm:inline-flex" />
             <div className="min-w-0 flex-1">
@@ -356,7 +350,7 @@ export default function Comment({ postId, postAuthorId, initialCount = 0, onCoun
                 placeholder="Share a thought, a question or a counterpoint…"
                 aria-invalid={formError ? 'true' : undefined}
                 aria-describedby={formError ? 'comment-error' : 'comment-counter'}
-                className={`input mt-3 resize-y font-serif text-base leading-relaxed ${formError ? 'input-error' : ''}`}
+                className={`input mt-3 resize-y text-[15px] leading-relaxed ${formError ? 'input-error' : ''}`}
               />
               <div className="mt-2.5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-h-[20px]">
@@ -380,9 +374,9 @@ export default function Comment({ postId, postAuthorId, initialCount = 0, onCoun
           </div>
         </form>
       ) : (
-        <div className="mt-6 flex flex-col items-start gap-4 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="mt-6 flex flex-col items-start gap-4 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
-            <p className="font-display text-xl font-bold text-ink">Have something to add?</p>
+            <p className="text-lg font-bold text-ink">Have something to add?</p>
             <p className="mt-1 text-sm text-muted">Log in or create an account to join the discussion.</p>
           </div>
           <div className="flex shrink-0 gap-2.5">
@@ -398,7 +392,7 @@ export default function Comment({ postId, postAuthorId, initialCount = 0, onCoun
 
       <div className="mt-4">
         {loading && (
-          <div role="status" aria-label="Loading comments" className="divide-y divide-line rounded-xl border border-line bg-surface px-5 py-2 sm:px-6">
+          <div role="status" aria-label="Loading comments" className="divide-y divide-line rounded-lg border border-line bg-surface px-5 py-2 sm:px-6">
             <CommentSkeleton />
             <CommentSkeleton />
             <CommentSkeleton />
@@ -414,11 +408,11 @@ export default function Comment({ postId, postAuthorId, initialCount = 0, onCoun
         )}
 
         {!loading && !loadError && comments.length === 0 && (
-          <div className="flex flex-col items-center rounded-xl border border-dashed border-line bg-surface px-6 py-10 text-center">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent">
+          <div className="flex flex-col items-center rounded-lg border border-dashed border-line bg-surface px-6 py-10 text-center">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
               <FiMessageCircle aria-hidden="true" className="h-5 w-5" />
             </span>
-            <p className="mt-3 font-display text-xl font-bold text-ink">No comments yet</p>
+            <p className="mt-3 text-lg font-bold text-ink">No comments yet</p>
             <p className="mt-1 text-sm text-muted">
               {user ? 'Be the first to share what this story made you think about.' : 'Log in to start the conversation.'}
             </p>
@@ -426,7 +420,7 @@ export default function Comment({ postId, postAuthorId, initialCount = 0, onCoun
         )}
 
         {!loading && !loadError && comments.length > 0 && (
-          <ul className="divide-y divide-line rounded-xl border border-line bg-surface px-5 sm:px-6">
+          <ul className="divide-y divide-line rounded-lg border border-line bg-surface px-5 sm:px-6">
             {comments.map((comment) => (
               <CommentItem
                 key={comment._id}
@@ -473,10 +467,10 @@ export default function Comment({ postId, postAuthorId, initialCount = 0, onCoun
       >
         {deleteTarget && (
           <div className="rounded-lg bg-paper p-3.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+            <p className="text-xs font-medium text-muted">
               {deleteTarget.userId?.username || 'Reader'} wrote
             </p>
-            <p className="mt-1.5 line-clamp-3 font-serif leading-relaxed text-ink/80">{deleteTarget.comment}</p>
+            <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-ink/80">{deleteTarget.comment}</p>
             {deleteError && (
               <p role="alert" className="field-error">
                 <FiAlertCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />

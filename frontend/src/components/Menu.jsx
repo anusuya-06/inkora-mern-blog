@@ -109,7 +109,7 @@ export default function Menu() {
           role="menu"
           aria-label="Account"
           onKeyDown={handleMenuKeys}
-          className="animate-fade-up absolute right-0 z-50 mt-2 w-64 rounded-xl border border-line bg-surface p-1.5 shadow-lift"
+          className="absolute right-0 z-50 mt-2 w-64 rounded-lg border border-line bg-surface p-1.5 shadow-lg"
         >
           <div className="border-b border-line px-3 pb-3 pt-2">
             <p className="truncate text-sm font-semibold text-ink">{user.username}</p>

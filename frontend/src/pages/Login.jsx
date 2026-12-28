@@ -65,9 +65,8 @@ export default function Login() {
 
   return (
     <AuthShell
-      eyebrow="Welcome back"
       title="Log in to Inkora"
-      subtitle="Pick up where you left off — your stories, drafts of ideas and conversations are waiting."
+      subtitle="Log in to write stories, comment on posts and manage your profile."
       footer={
         <p>
           New to Inkora?{' '}

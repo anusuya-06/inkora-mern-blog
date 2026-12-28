@@ -25,7 +25,7 @@ function SkeletonBlock({ className = '' }) {
 
 function SkeletonCard() {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-surface">
+    <div className="overflow-hidden rounded-lg border border-line bg-surface">
       <SkeletonBlock className="aspect-[16/9] rounded-none" />
       <div className="space-y-3 p-5">
         <SkeletonBlock className="h-3 w-24" />
@@ -49,27 +49,6 @@ export function PostGridSkeleton({ count = 6, columns = 3 }) {
       {Array.from({ length: count }, (_, index) => (
         <SkeletonCard key={index} />
       ))}
-    </div>
-  );
-}
-
-export function FeaturedSkeleton() {
-  return (
-    <div role="status" aria-label="Loading featured story" className="grid overflow-hidden rounded-xl border border-line bg-surface lg:grid-cols-[1.15fr_0.85fr]">
-      <SkeletonBlock className="min-h-[240px] rounded-none sm:min-h-[320px] lg:min-h-[420px]" />
-      <div className="space-y-4 p-7 sm:p-10">
-        <SkeletonBlock className="h-3 w-28" />
-        <SkeletonBlock className="h-9 w-full" />
-        <SkeletonBlock className="h-9 w-4/5" />
-        <SkeletonBlock className="h-3 w-full" />
-        <SkeletonBlock className="h-3 w-11/12" />
-        <SkeletonBlock className="h-3 w-2/3" />
-        <div className="flex items-center gap-3 pt-4">
-          <SkeletonBlock className="h-9 w-9 rounded-full" />
-          <SkeletonBlock className="h-3 w-32" />
-        </div>
-        <SkeletonBlock className="h-10 w-40" />
-      </div>
     </div>
   );
 }
@@ -102,7 +81,7 @@ export function ListSkeleton({ rows = 4 }) {
   return (
     <div role="status" aria-label="Loading stories" className="space-y-4">
       {Array.from({ length: rows }, (_, index) => (
-        <div key={index} className="flex gap-4 rounded-xl border border-line bg-surface p-4 sm:gap-6 sm:p-5">
+        <div key={index} className="flex gap-4 rounded-lg border border-line bg-surface p-4 sm:gap-6 sm:p-5">
           <SkeletonBlock className="h-24 w-32 shrink-0 sm:h-28 sm:w-44" />
           <div className="flex-1 space-y-3 py-1">
             <SkeletonBlock className="h-3 w-24" />

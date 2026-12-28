@@ -9,11 +9,11 @@ import {
   sampleStory,
 } from './helpers.js';
 
-async function gotoFeaturedStory(page) {
+async function gotoFirstStory(page) {
   await page.goto('/');
-  const featured = page.getByTestId('featured-story');
-  await expect(featured).toBeVisible();
-  await featured.getByRole('link', { name: /Read the story/ }).click();
+  const firstCard = page.locator('main article').first();
+  await expect(firstCard).toBeVisible();
+  await firstCard.locator('h3 a').click();
   await expect(page).toHaveURL(/\/posts\/[a-f0-9]{24}$/);
   await expect(page.locator('#comments')).toBeVisible();
   return page.url();
@@ -25,7 +25,7 @@ function commentItems(page) {
 
 test.describe('Comments', () => {
   test('guests can read seeded comments and are returned to the story after logging in', async ({ page }) => {
-    const postUrl = await gotoFeaturedStory(page);
+    const postUrl = await gotoFirstStory(page);
 
     await expect(page.locator('header a[href="#comments"]')).toHaveText('3 comments');
     await expect(page.getByTestId('comment-count')).toHaveText('3 comments');
@@ -270,7 +270,7 @@ test.describe('Comments', () => {
 
   test('an existing demo author can join the conversation and is badged on their own story', async ({ page }) => {
     await loginViaUi(page, { email: DEMO_ACCOUNTS.maya.email, password: DEMO_PASSWORD });
-    const postUrl = await gotoFeaturedStory(page);
+    const postUrl = await gotoFirstStory(page);
 
     const message = `A note from the author during the automated review (${Date.now()}).`;
     await page.locator('#comment-text').fill(message);

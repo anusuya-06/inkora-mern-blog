@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiFeather } from 'react-icons/fi';
+import { FiFeather } from 'react-icons/fi';
 import { useUser } from '../context/UserContext';
 
 const TOPICS = ['Technology', 'Artificial Intelligence', 'Web Development', 'Design', 'Science'];
@@ -9,7 +9,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-auto border-t border-line bg-surface">
-      <div className="container-site grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.9fr_1.1fr] lg:gap-12 lg:py-16">
+      <div className="container-site grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_1fr] lg:gap-12">
         <div>
           <Link
             to="/"
@@ -23,18 +23,15 @@ export default function Footer() {
               Inkora<span className="text-accent">.</span>
             </span>
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
             An independent journal for ideas worth sharing — thoughtful writing on technology,
-            design, science and the craft of everyday life.
-          </p>
-          <p className="mt-4 font-serif text-[15px] italic text-ink/70">
-            Read slowly. Write honestly. Share generously.
+            design, science and everyday life.
           </p>
         </div>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink">Explore</h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-muted">
+          <h2 className="text-sm font-semibold text-ink">Explore</h2>
+          <ul className="mt-3 space-y-2 text-sm text-muted">
             <li>
               <Link to="/" className="transition hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 Home
@@ -62,8 +59,8 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink">Topics</h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-muted">
+          <h2 className="text-sm font-semibold text-ink">Topics</h2>
+          <ul className="mt-3 space-y-2 text-sm text-muted">
             {TOPICS.map((topic) => (
               <li key={topic}>
                 <Link
@@ -76,26 +73,10 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-
-        <div className="rounded-xl border border-line bg-paper p-6">
-          <p className="eyebrow">Have something to say?</p>
-          <h2 className="mt-2 font-display text-2xl font-bold leading-snug tracking-[-0.01em] text-ink">
-            Your idea deserves readers.
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            {user
-              ? 'Open the writing room, shape your draft and publish when it feels right.'
-              : 'Create a free account, write your first story and join the conversation.'}
-          </p>
-          <Link to={user ? '/create-post' : '/register'} className="btn btn-primary mt-5 w-full">
-            {user ? 'Start writing' : 'Join Inkora'}
-            <FiArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
-        </div>
       </div>
 
       <div className="border-t border-line">
-        <div className="container-site flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted sm:flex-row">
+        <div className="container-site flex flex-col items-center justify-between gap-2 py-4 text-xs text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Inkora. Ideas worth sharing.</p>
           <p>Built with MongoDB, Express, React and Node.js — the MERN stack.</p>
         </div>

@@ -167,10 +167,10 @@ for (const viewport of VIEWPORTS) {
       const feedResponse = await guest.request.get('/api/posts?limit=50&sort=latest');
       expect(feedResponse.ok()).toBe(true);
       const { posts } = await feedResponse.json();
-      const featured = posts[0];
-      expect(featured.userId.username).toBe(DEMO_ACCOUNTS.maya.username);
-      const maya = featured.userId;
-      const editPost = posts.find((post) => post.userId._id === maya._id && post._id !== featured._id);
+      const firstPost = posts[0];
+      expect(firstPost.userId.username).toBe(DEMO_ACCOUNTS.maya.username);
+      const maya = firstPost.userId;
+      const editPost = posts.find((post) => post.userId._id === maya._id && post._id !== firstPost._id);
       expect(editPost, 'Maya should own more than one seeded story').toBeTruthy();
 
       // ------------------------------------------------------------------
@@ -179,7 +179,7 @@ for (const viewport of VIEWPORTS) {
       const guestPage = await guest.newPage();
 
       await guestPage.goto('/');
-      await expect(guestPage.getByTestId('featured-story')).toBeVisible();
+      await expect(guestPage.getByRole('heading', { level: 1, name: 'Latest stories', exact: true })).toBeVisible();
       await expect(guestPage.locator('main article').first()).toBeVisible();
       await settle(guestPage);
       await shot(guestPage, 'home', { fullPage: true });
@@ -210,8 +210,8 @@ for (const viewport of VIEWPORTS) {
       expect(loginResponse.ok(), 'demo author login for screenshots').toBe(true);
       const ownerPage = await owner.newPage();
 
-      await ownerPage.goto(`/posts/${featured._id}`);
-      await expect(ownerPage.getByRole('heading', { level: 1, name: featured.title })).toBeVisible();
+      await ownerPage.goto(`/posts/${firstPost._id}`);
+      await expect(ownerPage.getByRole('heading', { level: 1, name: firstPost.title })).toBeVisible();
       await expect(ownerPage.locator('#comments [data-testid="comment-item"]')).toHaveCount(3);
       await settle(ownerPage);
       await shot(ownerPage, 'article');
@@ -263,7 +263,7 @@ for (const viewport of VIEWPORTS) {
 
       await ownerPage.goto(`/edit-post/${editPost._id}`);
       await expect(ownerPage.locator('#post-title')).toHaveValue(editPost.title);
-      await expect(ownerPage.getByRole('heading', { level: 1 })).toContainText('Polish your story');
+      await expect(ownerPage.getByRole('heading', { level: 1 })).toContainText('Edit your story');
       await ownerPage.evaluate(() => window.scrollTo(0, 0));
       await settle(ownerPage);
       await shot(ownerPage, 'edit', { fullPage: true });
@@ -284,7 +284,8 @@ for (const viewport of VIEWPORTS) {
 
       if (viewport.menu) {
         await ownerPage.goto('/');
-        await expect(ownerPage.getByTestId('featured-story')).toBeVisible();
+        await expect(ownerPage.getByRole('heading', { level: 1, name: 'Latest stories', exact: true })).toBeVisible();
+        await expect(ownerPage.locator('main article').first()).toBeVisible();
         await ownerPage.getByRole('button', { name: 'Open menu' }).click();
         await expect(ownerPage.locator('#mobile-menu')).toBeVisible();
         await expect(ownerPage.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');

@@ -102,14 +102,14 @@ export default function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="animate-fade-up relative z-10 max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-xl border border-line bg-surface p-6 shadow-lift"
+        className="relative z-10 max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-lg border border-line bg-surface p-6"
       >
         <div className="flex items-start gap-4">
           <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${toneClasses}`}>
             <Icon aria-hidden="true" className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="font-display text-[1.4rem] font-bold leading-snug text-ink">
+            <h2 id={titleId} className="text-lg font-bold leading-snug text-ink">
               {title}
             </h2>
             {description && (

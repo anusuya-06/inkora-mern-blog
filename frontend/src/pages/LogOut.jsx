@@ -55,15 +55,14 @@ export default function LogOut() {
 
   return (
     <div className="container-site py-12 sm:py-20">
-      <div className="mx-auto max-w-md rounded-2xl border border-line bg-surface p-7 text-center shadow-card sm:p-10">
+      <div className="mx-auto max-w-md rounded-lg border border-line bg-surface p-6 text-center sm:p-8">
         <Avatar
           src={user.profilePicture}
           name={user.username}
           size="xl"
-          className="border-4 border-surface shadow-card"
+          className="border-2 border-line"
         />
-        <p className="eyebrow mt-6">See you soon</p>
-        <h1 className="mt-2.5 font-display text-[2rem] font-bold leading-tight tracking-[-0.02em] text-ink">
+        <h1 className="mt-4 text-2xl font-bold text-ink">
           Log out of Inkora?
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">

@@ -155,7 +155,7 @@ export default function PostForm({
       {formError && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-danger/20 bg-danger-soft p-4 text-sm text-ink"
+          className="flex items-start gap-3 rounded-lg border border-danger/20 bg-danger-soft p-4 text-sm text-ink"
         >
           <FiAlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
           <div>
@@ -191,7 +191,7 @@ export default function PostForm({
           autoComplete="off"
           aria-invalid={errors.title ? 'true' : undefined}
           aria-describedby={errors.title ? 'post-title-error' : 'post-title-hint'}
-          className={`input mt-2.5 font-display text-xl font-bold leading-snug tracking-[-0.01em] sm:text-2xl ${
+          className={`input mt-2.5 text-lg font-semibold leading-snug sm:text-xl ${
             errors.title ? 'input-error' : ''
           }`}
         />
@@ -211,7 +211,7 @@ export default function PostForm({
       <section className="card p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/75">Cover image</h2>
+            <h2 className="text-base font-bold text-ink">Cover image</h2>
             <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
               JPG, PNG or WebP, up to 5 MB. A 16:9 image looks best. Without one, Inkora uses its default cover.
             </p>
@@ -227,7 +227,7 @@ export default function PostForm({
               className="h-full w-full object-cover"
             />
             {!values.photo && (
-              <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+              <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-xs font-medium text-white">
                 Default cover
               </span>
             )}
@@ -314,7 +314,7 @@ export default function PostForm({
       {/* Categories ------------------------------------------------------- */}
       <section className="card p-5 sm:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="post-categories-label" className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/75">
+          <h2 id="post-categories-label" className="text-base font-bold text-ink">
             Topics
           </h2>
           <span className="text-xs text-muted">
@@ -373,7 +373,7 @@ export default function PostForm({
       {/* Story body ------------------------------------------------------- */}
       <section className="card p-5 sm:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <label htmlFor="post-desc" className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/75">
+          <label htmlFor="post-desc" className="text-base font-bold text-ink">
             Story
           </label>
           <span className="text-xs tabular-nums text-muted">
@@ -398,7 +398,7 @@ export default function PostForm({
           placeholder="Write your story here…"
           aria-invalid={errors.desc ? 'true' : undefined}
           aria-describedby={errors.desc ? 'post-desc-error' : 'post-desc-hint'}
-          className={`input mt-3 min-h-[360px] resize-y font-serif text-[1.05rem] leading-[1.85] sm:min-h-[440px] ${
+          className={`input mt-3 min-h-[360px] resize-y text-[15px] leading-[1.75] sm:min-h-[440px] ${
             errors.desc ? 'input-error' : ''
           }`}
         />

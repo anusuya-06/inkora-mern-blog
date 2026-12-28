@@ -42,7 +42,7 @@ const OWNER_TABS = [
 function ProfileSkeleton() {
   return (
     <div className="container-site py-8 sm:py-12" role="status" aria-label="Loading profile">
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="overflow-hidden rounded-lg border border-line bg-surface">
         <div className="h-28 animate-pulse bg-line/70 sm:h-36" aria-hidden="true" />
         <div className="px-5 pb-7 sm:px-8">
           <div className="-mt-12 h-24 w-24 animate-pulse rounded-full border-4 border-surface bg-line/70 sm:-mt-14 sm:h-28 sm:w-28" aria-hidden="true" />
@@ -76,16 +76,8 @@ function MetaPill({ icon: Icon, children }) {
 function ProfileHeader({ profile, isOwner, onEditProfile }) {
   const postCount = profile.postCount ?? 0;
   return (
-    <section aria-labelledby="profile-name" className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
-      <div className="relative h-28 overflow-hidden bg-ink sm:h-36">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 h-56 w-56 rounded-full border border-white/10" />
-        <div aria-hidden="true" className="pointer-events-none absolute right-16 -top-6 h-32 w-32 rounded-full border border-white/10" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-accent/25" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full border border-white/[0.07]" />
-        <p className="absolute bottom-4 right-5 hidden font-serif text-sm italic text-white/55 sm:block">
-          Ideas worth sharing.
-        </p>
-      </div>
+    <section aria-labelledby="profile-name" className="overflow-hidden rounded-lg border border-line bg-surface">
+      <div className="h-28 bg-ink sm:h-36" aria-hidden="true" />
 
       <div className="px-5 pb-7 sm:px-8 sm:pb-8">
         <div className="-mt-12 flex flex-col gap-4 sm:-mt-14 sm:flex-row sm:items-end sm:justify-between">
@@ -93,7 +85,7 @@ function ProfileHeader({ profile, isOwner, onEditProfile }) {
             src={profile.profilePicture}
             name={profile.username}
             size="xl"
-            className="border-4 border-surface shadow-card"
+            className="border-4 border-surface"
           />
 
           <div className="flex flex-wrap items-center gap-2.5 pb-1">
@@ -117,10 +109,7 @@ function ProfileHeader({ profile, isOwner, onEditProfile }) {
         </div>
 
         <div className="mt-4">
-          <h1
-            id="profile-name"
-            className="break-words font-display text-[2rem] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[2.5rem]"
-          >
+          <h1 id="profile-name" className="break-words text-2xl font-bold text-ink sm:text-3xl">
             {profile.username}
           </h1>
 
@@ -128,15 +117,15 @@ function ProfileHeader({ profile, isOwner, onEditProfile }) {
             <p className="mt-2 inline-flex max-w-full items-center gap-2 text-sm text-muted">
               <FiMail aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" />
               <span className="truncate">{profile.email}</span>
-              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-accent-hover">
+              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-hover">
                 Only visible to you
               </span>
             </p>
           )}
 
-          <p className="mt-4 max-w-2xl whitespace-pre-line break-words font-serif text-[1.05rem] leading-relaxed text-ink/80">
+          <p className="mt-4 max-w-2xl whitespace-pre-line break-words text-[15px] leading-relaxed text-ink/80">
             {profile.bio || (
-              <span className="italic text-muted">
+              <span className="text-muted">
                 {isOwner
                   ? 'Your bio is empty. Add a sentence or two about what you write and why.'
                   : `${profile.username} hasn't written a bio yet.`}
@@ -293,7 +282,7 @@ function ProfileSettings({ profile, onProfileChange, refreshUser }) {
           <FiUser aria-hidden="true" className="h-5 w-5" />
         </span>
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-[-0.01em] text-ink">Profile details</h2>
+          <h2 className="text-xl font-bold text-ink">Profile details</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted">
             This is how readers see you across Inkora — on your stories, comments and profile page.
           </p>
@@ -306,7 +295,7 @@ function ProfileSettings({ profile, onProfileChange, refreshUser }) {
           src={profile.profilePicture}
           name={profile.username}
           size="xl"
-          className="border-4 border-surface shadow-card"
+          className="border-4 border-surface"
         />
         <div className="min-w-0">
           <p className="text-sm font-semibold text-ink">Profile photo</p>
@@ -446,7 +435,7 @@ function ProfileSettings({ profile, onProfileChange, refreshUser }) {
             placeholder="What do you write about? What should readers know about you?"
             aria-invalid={errors.bio ? 'true' : undefined}
             aria-describedby={errors.bio ? 'profile-bio-error' : 'profile-bio-hint'}
-            className={`input resize-y font-serif text-base leading-relaxed ${errors.bio ? 'input-error' : ''}`}
+            className={`input resize-y text-[15px] leading-relaxed ${errors.bio ? 'input-error' : ''}`}
           />
           {errors.bio ? (
             <FieldMessage id="profile-bio-error">{errors.bio}</FieldMessage>
@@ -541,7 +530,7 @@ function PasswordSettings({ profileId }) {
           <FiLock aria-hidden="true" className="h-5 w-5" />
         </span>
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-[-0.01em] text-ink">Change password</h2>
+          <h2 className="text-xl font-bold text-ink">Change password</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted">
             Confirm your current password, then choose a new one of at least {LIMITS.passwordMin}{' '}
             characters. Other devices signed in to your account will need to log in again.
@@ -688,7 +677,7 @@ function DangerZone({ profile, onDeleted }) {
           <FiAlertCircle aria-hidden="true" className="h-5 w-5" />
         </span>
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-[-0.01em] text-ink">Delete account</h2>
+          <h2 className="text-xl font-bold text-ink">Delete account</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted">
             Deleting your account is permanent. There is no undo and nothing can be recovered.
           </p>
@@ -813,13 +802,10 @@ function StoriesPanel({ profile, isOwner, postsState, postsLoading, onRetryPosts
 
   return (
     <section aria-label="Published stories">
-      <div className="mb-6 flex items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow">{isOwner ? 'Your portfolio' : 'Published work'}</p>
-          <h2 className="mt-1.5 font-display text-[1.7rem] font-bold tracking-[-0.015em] text-ink sm:text-[2rem]">
-            {isOwner ? 'Your stories' : `Stories by ${profile.username}`}
-          </h2>
-        </div>
+      <div className="mb-5">
+        <h2 className="text-xl font-bold text-ink sm:text-2xl">
+          {isOwner ? 'Your stories' : `Stories by ${profile.username}`}
+        </h2>
       </div>
 
       {postsLoading ? (
@@ -997,7 +983,7 @@ function ProfileView({ userId }) {
 
   return (
     <div className="container-site py-8 sm:py-12">
-      <div className="animate-fade-up">
+      <div>
         <ProfileHeader
           profile={profile}
           isOwner={isOwner}

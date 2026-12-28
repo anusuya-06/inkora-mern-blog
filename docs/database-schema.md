@@ -230,7 +230,8 @@ outside that directory. Deleting a missing file is treated as success.
 - **Never overwrites:** existing documents are skipped untouched, so edited demo content,
   profile changes and user passwords are preserved. A second run inserts 0 documents.
 - **Dates:** staggered `createdAt` values from **7 November 2026** to **26 December 2026** (newest
-  first is the featured story); comment timestamps are `publishedAt + hoursAfter`.
+  first is *The Quiet Revolution Inside Small Language Models*); comment timestamps are
+  `publishedAt + hoursAfter`.
 - **Demo password:** `InkoraDemo#2026` (override with `SEED_PASSWORD` before running); hashed by
   the normal bcrypt pre-save hook. Development-only accounts on the reserved `.demo` domain.
 

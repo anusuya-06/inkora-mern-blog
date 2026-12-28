@@ -1,6 +1,6 @@
 # Inkora — Testing Report
 
-**Date of execution:** 28 December 2026
+**Date of execution:** 28 December 2026; frontend checks and browser suites re-run 29 December 2026 after the plain-UI restyle
 **Environment:** Windows 11 · Node.js `v25.8.1` · npm `11.11.0` · MongoDB Community Server `8.2.12` on `127.0.0.1:27017` · Google Chrome (Playwright `channel: 'chrome'`) · Playwright `1.66.1` · Vitest `5.1.2` · ESLint `10.17.0`
 
 All results below are from real commands run in this workspace. Nothing in this report is
@@ -13,10 +13,10 @@ estimated or copied from a template.
 | 1 | Backend API integration tests | `cd backend && npm test` (first file) | **42 passed, 0 failed** — 10 suites, ~6.1 s |
 | 2 | Backend seed / idempotency tests | `cd backend && npm test` (second file) | **5 passed, 0 failed** — 1 suite, ~2.2 s |
 | 3 | Backend ESLint | `cd backend && npm run lint` | **Pass** — exit 0, 0 problems |
-| 4 | Frontend unit tests | `cd frontend && npm run test:unit` | **49 passed, 0 failed** — 4 files, ~0.3 s |
+| 4 | Frontend unit tests | `cd frontend && npm run test:unit` | **49 passed, 0 failed** — 4 files, ~0.8 s (29 Dec restyle) |
 | 5 | Frontend ESLint | `cd frontend && npm run lint` | **Pass** — exit 0, 0 problems |
-| 6 | Frontend production build | `cd frontend && npm run build` | **Success** — 1.43 s, Vite 8.4.6 |
-| 7 | Full Playwright suite (functional + screenshots) | `cd frontend && npx playwright test --reporter=line` | **42 passed, 0 failed** — 3.0 min |
+| 6 | Frontend production build | `cd frontend && npm run build` | **Success** — 1.82 s, Vite 8.4.6 (29 Dec restyle) |
+| 7 | Full Playwright suite (functional + screenshots) | `cd frontend && npx playwright test --reporter=line` | **42 passed, 0 failed** — 2.5 min (29 Dec restyle) |
 | — | ↳ functional e2e (`e2e/01`–`07`) | included above / previously `npx playwright test e2e/0*.spec.js` | 34 passed |
 | — | ↳ screenshot spec (`e2e/screenshots.spec.js`) | included above / `npm run screenshots` | 8 passed, 73 PNGs |
 | 8 | API startup + health | `node index.js`, `GET /api/health` | **200 OK** — `status: "ok"`, `database: "connected"` |
@@ -90,7 +90,8 @@ Command: `npm run test:unit` → `vitest run` (Node environment).
 | `pagination.test.js` | 5 | Page list with ellipses for first/middle/last pages, small page counts, invalid page clamping |
 | `story.test.js` | 7 | Block parser (paragraphs, headings, quotes, lists), inline tokens (bold, italic, code, links), safe handling of non-http links and raw HTML-like text |
 
-Result: **4 files passed, 49 tests passed, 0 failed** (`Duration 293ms`).
+Result: **4 files passed, 49 tests passed, 0 failed** (`Duration 293ms`; re-run after the
+29 December 2026 restyle: same 49/49 passing, `Duration 791ms`).
 
 ## 4. Static checks and production build
 
@@ -98,14 +99,15 @@ Result: **4 files passed, 49 tests passed, 0 failed** (`Duration 293ms`).
   exit 0.
 - **Frontend ESLint:** `eslint .` with `@eslint/js`, `eslint-plugin-react-hooks`,
   `eslint-plugin-react-refresh`, browser globals; lints `src/`, `e2e/` and config files → exit 0.
-- **Vite build:** `vite build` (v8.4.6) with `@vitejs/plugin-react` → success in 1.43 s.
+- **Vite build:** `vite build` (v8.4.6) with `@vitejs/plugin-react` → success in 1.82 s
+  (re-run after the 29 December 2026 restyle).
 
 Largest output chunks reported by Vite:
 
 | Asset | Size | Gzip |
 |---|---:|---:|
-| `dist/assets/index-*.js` | 474.67 kB | 139.13 kB |
-| `dist/assets/index-*.css` | 59.92 kB | 11.33 kB |
+| `dist/assets/index-*.js` | 458.52 kB | 135.98 kB |
+| `dist/assets/index-*.css` | 52.15 kB | 10.05 kB |
 | Font subsets (Inter, Playfair Display, Source Serif 4 woff2) | 38–106 kB each | served with long-term caching by Express/static host |
 
 No build warnings were emitted. `dist/` is git-ignored and rebuilt before e2e runs.
@@ -131,7 +133,7 @@ run.
 
 | Spec | Tests | Coverage highlights |
 |---|---:|---|
-| `01-home.spec.js` | 7 | Hero/featured/grid rendered from API (not hardcoded); pagination including out-of-range page; search updates URL + navbar and returns matching stories; empty state; topic chips via URL; unknown category empty state; 404 route |
+| `01-home.spec.js` | 7 | Latest-stories heading and grid rendered from API (not hardcoded); pagination including out-of-range page; search updates URL + navbar and returns matching stories; empty state; topic chips via URL; unknown category empty state; 404 route |
 | `02-auth.spec.js` | 8 | Client + server validation keeps typed values; register → session survives reload → logout via avatar menu; duplicate email/username messages; generic bad-credential error + redirect to intended page; protected-route redirect and return; register from protected route; signed-in redirect away from auth pages; `/logout` confirmation page |
 | `03-posts.spec.js` | 5 | Publish with keyboard-accessible topic buttons, upload preview, validation errors preserve input, duplicate-submit guard; edit prefilled form, replace cover removes old upload from disk, remove cover restores default; ownership (other signed-in user sees no edit/delete and direct edit route is blocked); delete with confirmation removes post, comments and uploaded cover; My Blogs pagination/delete/count updates |
 | `04-comments.spec.js` | 5 | Guests read seeded comments and return after login; reader adds, edits, deletes own comment with live count updates; HTML/script payload rendered as literal text, never executed; permission matrix (readers can only manage own comments; story author can delete any on their story); demo author joins conversation and sees author badge |
@@ -146,19 +148,19 @@ run.
 | 7 viewport tests (`1920×1080`, `1440×900`, `1366×768`, `768×1024`, `430×932`, `390×844`, `360×800`) | Passed — each captures 10 pages (plus `mobile-nav` for the three phone viewports) |
 | 1 matrix test (`the complete screenshot matrix exists on disk`) | Passed — all 73 expected PNGs exist and are > 6 KB |
 
-Screenshot output: **73 PNGs, 10.67 MB total** (desktop 30 files / 5.30 MB, mobile 43 files /
-5.36 MB; smallest 40.4 KB `mobile/360x800-login.png`, largest 525.3 KB
-`desktop/1920x1080-home.png`). Every capture asserts zero horizontal overflow (≤ 1 px) and no
-broken visible images; full-page captures preload lazy images and wait for fonts.
+Screenshot output after the 29 December 2026 restyle: **73 PNGs, 8.59 MB total** (desktop 30
+files / 4.14 MB, mobile 43 files / 4.44 MB; smallest 36.8 KB `mobile/360x800-login.png`, largest
+367.0 KB `desktop/1920x1080-home.png`). Every capture asserts zero horizontal overflow (≤ 1 px)
+and no broken visible images; full-page captures preload lazy images and wait for fonts.
 
 ### 5.4 Final combined run
 
 ```
 > npx playwright test --reporter=line
-[1/42] e2e\01-home.spec.js:4:3 › Home, search and topic filters › renders the editorial hero, …
+[1/42] e2e\01-home.spec.js:4:3 › Home, search and topic filters › renders the latest stories grid from the API
 …
-[42/42] e2e\screenshots.spec.js:304:1 › the complete screenshot matrix exists on disk
-  42 passed (3.0m)
+[42/42] e2e\screenshots.spec.js:305:1 › the complete screenshot matrix exists on disk
+  42 passed (2.5m)
 ```
 
 Exit code `0`; 0 failed, 0 flaky, 0 skipped.
@@ -191,12 +193,13 @@ and the full rerun passed.
 |---|---|---|
 | Home pagination | A filtered/out-of-range query with no posts on the current page hid the pagination controls because the grid was empty | `HomePosts` now renders pagination independently of the grid and `Home` passes `posts={[]}` for out-of-range pages |
 | Unknown category | `?category=SomethingUnknown` sent an invalid filter to the API and showed a generic error | `Home` derives `unknownCategory` locally and shows a clean "Unknown topic" empty state without fetching |
-| Featured cover | `object-cover` cropped the generated 16:9 SVG illustration | Artwork is matted onto a 16:9 sand background inside the SVG so the full illustration is visible |
+| Cover artwork | `object-cover` cropped the generated 16:9 SVG illustration | Artwork is matted onto a 16:9 sand background inside the SVG so the full illustration is visible |
 | React lint rule | `set-state-in-effect` lint error in the unknown-category handling | Replaced effect state with derived values |
 | Test image fixture | Early e2e JPEG sample had no decodable pixels, so the upload preview stayed on the default cover | Replaced with a real decodable 1×1 JPEG fixture |
 | E2E locators | Duplicate "Log in"/"Delete"/username controls caused strict-mode collisions | Scoped locators to header, article header, comments region and the `Account` menu |
 | Upload cleanup in tests | Test stories replaced uploaded covers while still relying on the files | Tests attach uploaded covers at creation time; API behaviour (delete orphaned upload when replaced) verified explicitly |
-| Screenshot: edit heading | Spec expected "Edit story" but the page heading is "Polish your story" | Corrected the assertion |
+| Screenshot: edit heading | Spec expected "Edit story" but the page heading did not match | Assertion corrected to the heading; the 29 Dec restyle renamed the heading to "Edit your story" and updated the spec |
+| 29 Dec restyle selectors | Removing the featured spread deleted `data-testid="featured-story"`, the old home h1 and micro-label texts used by specs | Specs now target the first story card / "Latest stories" heading; "Polish your story" → "Edit your story"; 404 check uses the plain "404" text; all 42 tests pass |
 | Screenshot: own comment badge / mobile comments scroll | Tall comments section centred mid-form on phones; page heading partly under sticky header | `scrollIntoView({ block: 'start' })` respects `scroll-mt-28`; explicit heading/form visibility assertions added |
 | Screenshot: long draft fields on mobile | Caret at the end scrolled the title/description inputs so text appeared cut off at the start | Capture resets `scrollLeft`/`scrollTop`, blurs the field and scrolls to top before capture |
 | Screenshot: lazy images | Below-the-fold images in full-page captures were not loaded | `preloadLazyImages()` scrolls the whole document in steps, waits for all images, then returns to the top |

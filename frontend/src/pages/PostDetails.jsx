@@ -183,7 +183,7 @@ export default function PostDetails() {
   const categories = Array.isArray(post.categories) ? post.categories : [];
 
   return (
-    <article className="animate-fade-up">
+    <article>
       <header className="container-site pt-8 sm:pt-12">
         <div className="mx-auto max-w-reading">
           <Link
@@ -195,12 +195,12 @@ export default function PostDetails() {
           </Link>
 
           {categories.length > 0 && (
-            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5">
               {categories.map((category) => (
                 <Link
                   key={category}
                   to={`/?category=${encodeURIComponent(category)}`}
-                  className="eyebrow transition hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  className="text-sm font-medium text-accent transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                 >
                   {category}
                 </Link>
@@ -208,7 +208,7 @@ export default function PostDetails() {
             </div>
           )}
 
-          <h1 className="mt-3.5 font-display text-[2.15rem] font-bold leading-[1.08] tracking-[-0.022em] text-ink sm:text-[2.9rem] lg:text-[3.25rem]">
+          <h1 className="mt-3 break-words text-3xl font-bold leading-tight text-ink sm:text-4xl">
             {post.title}
           </h1>
 
@@ -280,7 +280,7 @@ export default function PostDetails() {
       </header>
 
       <div className="container-site mt-8 sm:mt-10">
-        <figure className="mx-auto max-w-5xl overflow-hidden rounded-xl border border-line bg-sand shadow-card sm:rounded-2xl">
+        <figure className="mx-auto max-w-5xl overflow-hidden rounded-lg border border-line bg-sand">
           <img
             src={resolveImageUrl(post.photo)}
             alt={`Cover illustration for “${post.title}”`}
@@ -296,7 +296,7 @@ export default function PostDetails() {
 
           {categories.length > 0 && (
             <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-line pt-6">
-              <span className="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              <span className="mr-1 text-sm text-muted">
                 Filed under
               </span>
               {categories.map((category) => (
@@ -309,7 +309,7 @@ export default function PostDetails() {
 
           <aside
             aria-label="About the author"
-            className="mt-10 flex flex-col gap-5 rounded-xl border border-line bg-surface p-6 sm:flex-row sm:items-start sm:p-7"
+            className="mt-10 flex flex-col gap-5 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-start sm:p-6"
           >
             <Link
               to={authorId ? `/profile/${authorId}` : '/'}
@@ -319,8 +319,8 @@ export default function PostDetails() {
               <Avatar src={(showExtras && extras.author?.profilePicture) || author?.profilePicture} name={authorName} size="lg" />
             </Link>
             <div className="min-w-0 flex-1">
-              <p className="eyebrow">Written by</p>
-              <h2 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.01em] text-ink">
+              <p className="text-sm text-muted">Written by</p>
+              <h2 className="mt-0.5 text-xl font-bold text-ink">
                 <Link
                   to={authorId ? `/profile/${authorId}` : '/'}
                   className="transition hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -359,16 +359,10 @@ export default function PostDetails() {
 
       {showExtras && extras.more.length > 0 && (
         <section aria-labelledby="more-stories-heading" className="container-site mt-16 sm:mt-20">
-          <div className="mb-6 flex items-end justify-between gap-4 border-t border-line pt-10">
-            <div>
-              <p className="eyebrow">Keep reading</p>
-              <h2
-                id="more-stories-heading"
-                className="mt-1.5 font-display text-[1.8rem] font-bold tracking-[-0.015em] text-ink sm:text-[2.1rem]"
-              >
-                More from {authorName}
-              </h2>
-            </div>
+          <div className="mb-5 flex items-end justify-between gap-4 border-t border-line pt-8">
+            <h2 id="more-stories-heading" className="text-xl font-bold text-ink sm:text-2xl">
+              More from {authorName}
+            </h2>
             {authorId && (
               <Link to={`/profile/${authorId}`} className="link hidden text-sm sm:inline-flex">
                 All stories

@@ -19,7 +19,7 @@ quality/security requirements in the brief.
 | 6 | **Edit** blog posts | Done | `PUT /api/posts/:id` (owner only), `/edit-post/:id`; old upload cleanup |
 | 7 | **Delete** blog posts | Done | `DELETE /api/posts/:id` (owner only) with confirmation; comments and uploaded cover removed |
 | 8 | **RESTful APIs** and **database integration** | Done | Express 5 REST routes, Mongoose 9 models, MongoDB collections `users`, `posts`, `comments`; 42 backend integration tests |
-| 9 | **Submission** via GitHub repo, Drive link or live URL | **Pending owner action** | Repository prepared and pushed to GitHub; final form link must be submitted by the owner before 30 Dec 2026. Live URL: not deployed yet (see §12) |
+| 9 | **Submission** via GitHub repo, Drive link or live URL | **Pending owner action** | Repository is public at <https://github.com/anusuya-06/inkora-mern-blog>; the owner must submit the form link (and a live URL if deployed) before 30 Dec 2026. Live URL: not deployed yet (see §12) |
 | 10 | Deadline **30 December 2026** | On track | Code, tests, screenshots and docs completed 28 Dec 2026 |
 | 11 | Kept **separate from Task 3 (NovaCart)** | Done | Everything lives in `D:\New folder\anusuya-portfolio\inkora`; NovaCart untouched |
 
@@ -106,8 +106,9 @@ Reference video: <https://youtu.be/zuye-dYSkS0> · Reference repository:
 4. **Multer hardened** — authentication before parsing, magic-byte verification, random file
    names, uploads directory isolation and cleanup of replaced files.
 5. **Moderation** — the story author can delete (not edit) comments on their story.
-6. **Strict UI** — original editorial design with Playfair Display / Inter / Source Serif 4
-   instead of copying the tutorial's visual template.
+6. **Strict UI** — original, deliberately plain design (Inter headings and interface, Source
+   Serif 4 article bodies, Playfair Display wordmark only) instead of copying the tutorial's
+   visual template; simplified further on 29 Dec 2026 to remove decorative/editorial flourishes.
 
 ## 4. Database models and integrity
 
@@ -204,7 +205,7 @@ and examples: [`api-documentation.md`](./api-documentation.md).
 |---|---|---|
 | Responsive navbar: logo, Home, search, Write, Login/Register or avatar menu (Profile, My Blogs, Logout) | Done | `Navbar.jsx`, `Menu.jsx` |
 | Mobile menu + search | Done | `#mobile-menu`, `#mobile-search`; e2e mobile tests at 390×844 and 360×800 |
-| Editorial homepage: featured story, latest posts, covers, titles, excerpts, author, date, categories, comment count | Done | `Home.jsx`, `PostCard.jsx` |
+| Homepage: heading, latest posts grid, covers, titles, excerpts, author, date, categories, comment count | Done | `Home.jsx`, `PostCard.jsx` |
 | Search with URL params, loader, empty state, pagination, errors; no hardcoded lists | Done | `Home.jsx` uses `postApi.list`; e2e covers URL params, empty states and pagination; error state + retry implemented (`ErrorMessage`) and loading states verified in browser runs |
 | Create Post: title, cover uploader + preview, multi-category add/remove, description/writing area, word counter, publish, preserve input on validation errors, prevent duplicate submits | Done | `PostForm.jsx`, `CreatePost.jsx`; e2e `03-posts` |
 | Edit Post: prefilled, replace/remove cover, save changes, ownership guard | Done | `EditPost.jsx`, `PostForm.jsx` |
@@ -219,8 +220,8 @@ and examples: [`api-documentation.md`](./api-documentation.md).
 
 | Requirement | Status | Evidence |
 |---|---|---|
-| Editorial style, palette `#FAF9F6 / #FFFFFF / #191919 / #626262 / #176B52 / #10513E / #E5E5E0` | Done | Tailwind tokens in `frontend/tailwind.config.js` |
-| Playfair Display headlines, Inter UI, Source Serif 4 reading | Done | Fontsource variable packages + `index.css` |
+| Simple, consistent style with palette `#FAF9F6 / #FFFFFF / #191919 / #626262 / #176B52 / #10513E / #E5E5E0` | Done | Tailwind tokens in `frontend/tailwind.config.js` |
+| Inter headings/UI, Source Serif 4 reading, Playfair Display wordmark only | Done | Fontsource variable packages + `index.css`; tone-down restyle 29 Dec 2026 |
 | React Icons only | Done | `react-icons` imports throughout; no icon fonts or emoji |
 | Readable article measure | Done | `.article-body` max width 720 px, generous line-height |
 | Accessible buttons, labels, dialogs, focus rings | Done | Focus-visible classes, ARIA labels, focus-trapped dialog, skip link |
@@ -248,12 +249,12 @@ and examples: [`api-documentation.md`](./api-documentation.md).
 | ESLint backend + frontend | Done | Both exit 0 |
 | Frontend production build | Done | `vite build` succeeds (see testing report) |
 | Backend startup + health | Done | Local API started, `GET /api/health` 200 |
-| Playwright browser tests | Done | **42 passed** (34 functional + 8 screenshot tests, 3.0 min) |
+| Playwright browser tests | Done | **42 passed** (34 functional + 8 screenshot tests, 2.5 min after 29 Dec restyle) |
 | Missing README, API docs, schema, architecture, testing report | Done | `README.md`, `docs/*` |
 | Viva Q&A (25), 2-minute demo script, deployment guide, Postman collection | Done | `docs/viva-questions.md`, `docs/demo-script.md`, `docs/deployment-guide.md`, `docs/postman-collection.json`; Newman 6.2.3 run: 32 requests / 34 assertions / 0 failures |
 | Diagrams: MERN architecture, relationships, auth flow, blog creation, comment workflow | Done | Mermaid diagrams in `docs/architecture.md` |
 | Screenshots at all 7 viewports, desktop + mobile folders | Done | 73 PNGs, `screenshots/README.md` |
-| Git repo with meaningful commits, no secrets, lockfiles committed | Done (local); pushed to GitHub | See final delivery report for repository URL and commit |
+| Git repo with meaningful commits, no secrets, lockfiles committed | Done | Public repo <https://github.com/anusuya-06/inkora-mern-blog> (branch `main`, milestone commits for scaffold → backend → seed → frontend → tests → screenshots → deployment → docs); `.env` and uploads excluded, secret scan clean |
 | Tutorial acknowledgement | Done | README + this document |
 
 ## 12. Deployment checklist
